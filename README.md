@@ -7,7 +7,7 @@
 No sign-up. No ads. Nothing to install. Open a link and play.
 
 [![Play now](https://img.shields.io/badge/▶_Play_now-pankaj2934.github.io-F5B301?style=for-the-badge)](https://pankaj2934.github.io/)
-![Pages](https://img.shields.io/badge/games-20-2F80ED?style=for-the-badge)
+![Pages](https://img.shields.io/badge/games-21-2F80ED?style=for-the-badge)
 ![Works on](https://img.shields.io/badge/works_on-phone_·_tablet_·_laptop-1F9D63?style=for-the-badge)
 
 </div>
@@ -18,6 +18,7 @@ No sign-up. No ads. Nothing to install. Open a link and play.
 
 | | Game | What you learn |
 |:-:|---|---|
+| 👹 | **[Number Monsters](https://pankaj2934.github.io/monsters.html)** | Made for Kiyansh, inspired by Monster Math. Pick a monster buddy and zap grumpy monsters by getting the math right: counting, what comes next, adding and taking away to 10, doubles, make 10 and teen numbers. 16 battles across 4 worlds, with bosses and hats to win. A wrong answer is worked out with pictures and counted out loud, and every beaten monster becomes a friend. |
 | 🕳️ | **[Hungry Hole](https://pankaj2934.github.io/hole.html)** | Made for Kiyansh, inspired by hole.io. Eat the whole park, from flowers up to trees, buses and houses! The mission things (a letter, a first sound, numbers in order, counting by 5s, a colour or a shape) make the hole grow super fast, and every bite is named out loud. Ends with a quick "look in the belly" counting question. |
 | 📖 | **[Story Problem Quest](https://pankaj2934.github.io/division.html)** | Redesigned for Aadvik. 13 levels of word problems that get harder step by step, up to division with remainders and two-step problems. Fresh questions every day, with clues and worked steps for wrong answers. |
 | 🖐️ | **[High Five Hop](https://pankaj2934.github.io/count5.html)** | Made for Kiyansh. Count by 5s to 50 or 100: tap high-five hands, help a frog hop lily pads, fix the number train and watch the 5s light up on a counting chart. Everything is read aloud. |
@@ -41,6 +42,7 @@ No sign-up. No ads. Nothing to install. Open a link and play.
 | 🔢 | [Greater or Smaller?](https://pankaj2934.github.io/greaterconfigure.html) | A comparing quiz where grown-ups can set the number range. |
 | 🧺 | [Apple Compare](https://pankaj2934.github.io/pk.html) | A short version of the apple comparing game. |
 | 🖐️ | [High Five Hop](https://pankaj2934.github.io/count5.html) | Count by 5s. Every hand has 5 fingers, Froggy hops 5 at a time, and the chart shows that the 5s always end in 5 or 0. A wrong answer counts the 5 little steps out loud. |
+| 👹 | [Number Monsters](https://pankaj2934.github.io/monsters.html) | A monster battle game. Each right answer zaps the grumpy monster until it smiles. Count to 10, add and take away with pictures and ten frames, then doubles, make 10 and 10 + more. |
 
 ### ✖️ Times tables
 
@@ -82,7 +84,7 @@ No sign-up. No ads. Nothing to install. Open a link and play.
 ## 🧭 Learning path
 
 ```
-👾 Letter sounds  →  ✏️ Tracing  →  🍎 Count & Compare  →  🖐️ Count by 5s  →  ✖️ Times tables  →  ➗ Word problems  →  🍕 Fractions  →  🔍 Divisibility tricks  →  🕵️ Simplifying  →  🧩 GCF  →  🪜 HCF
+👾 Letter sounds  →  ✏️ Tracing  →  🍎 Count & Compare  →  👹 Add & take away  →  🖐️ Count by 5s  →  ✖️ Times tables  →  ➗ Word problems  →  🍕 Fractions  →  🔍 Divisibility tricks  →  🕵️ Simplifying  →  🧩 GCF  →  🪜 HCF
 ```
 
 ---
@@ -95,7 +97,8 @@ No sign-up. No ads. Nothing to install. Open a link and play.
 - 🔇 **Sensory friendly.** In HCF Tricks, sound and animations start **off**. Turn them on with the buttons at the top.
 - 🗣️ **Explained out loud.** In Divisibility Detective, a wrong answer replays the trick step by step in a slow voice. Open **⚙️ Grown-ups** to set the number size, the voice speed and which rules Basket Sort uses.
 - 🧩 **Kumon friendly.** GCF Quest starts with 12 and 18, the same numbers as Kumon D200b. Type in **"My numbers"** to practise any pair up to 100.
-- ⭐ **Shared stickers.** Stars from Trace with Buddy, Munchy's Letter Sounds, High Five Hop and Hungry Hole add up to the same sticker book.
+- ⭐ **Shared stickers.** Stars from Trace with Buddy, Munchy's Letter Sounds, High Five Hop, Hungry Hole and Number Monsters add up to the same sticker book.
+- ⏱️ **Gentle timer.** Number Monsters has a timer like the app, but it only starts after the question is read out and running out just costs a heart. Tap **⏱️ Timer on** on the home screen to turn it off. Missed facts come back in later battles.
 - 🎙️ **Your voice, your accent.** In Munchy's Letter Sounds, open **⚙️ Grown-ups** to pick which letters to practise and to record each letter sound yourself.
 
 ---
