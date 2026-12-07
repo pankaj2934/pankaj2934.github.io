@@ -44,10 +44,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 
 /* home */
 .hero{text-align:center;margin-top:6px}
-.hero .mon{--sz:150px;animation:bob 2s ease-in-out infinite}
+.hero .mon{--sz:130px;animation:bob 2s ease-in-out infinite}
 .hero h1{margin:4px 0 0;font-size:clamp(2rem,9vw,2.6rem);line-height:1.05}
 .hero p{margin:4px 0 0;font-weight:700;opacity:.8;font-size:1.1rem}
-.playbtn{width:100%;height:78px;font-size:2rem;margin-top:16px;border-radius:24px;border-width:4px;box-shadow:0 6px 0 var(--ink)}
+.bigrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.bigrow .bigbtn{height:92px;font-size:1.7rem;border-radius:24px;border-width:4px;box-shadow:0 6px 0 var(--ink);flex-direction:column;gap:0;line-height:1.1;padding:0 6px}
+.bigrow .bigbtn small{font-size:.82rem;font-weight:700;opacity:.75}
+.bigbtn.pink{background:#FFB3D1}
 .homegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .tile{background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink);padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:1.15rem;min-height:112px;line-height:1.1}
 .tile .ico{font-size:2.6rem;line-height:1.1}
@@ -160,6 +163,49 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 @keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
 .say{min-height:2.5em;text-align:center;font-weight:800;font-size:1.15rem;margin-top:8px;line-height:1.2}
 
+/* maze */
+.mzlv{display:flex;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.mzlv button{width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid var(--ink);font-weight:800;font-size:1rem;padding:0;display:grid;place-items:center;transition:transform .2s}
+.mzlv button.on{background:var(--yellow);transform:scale(1.15)}
+.mzlv button.done{background:#C9F5D6}
+.mzlv button.on.done{background:var(--yellow)}
+.mzlv button.locked{opacity:.35}
+.mzhead{display:flex;align-items:stretch;gap:8px;margin-top:10px}
+.mzgoal{flex:none;background:var(--yellow);border:3.5px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:0 12px;font-weight:800;font-size:1.5rem;display:flex;align-items:center;gap:4px}
+.mzeq{flex:1;min-width:0;background:#fff;border:3.5px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:4px 8px;font-weight:800;font-size:clamp(1.05rem,5.2vw,1.4rem);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mboard{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));
+  width:min(100%,max(250px,calc((100vh - 330px) * .714)));width:min(100%,max(250px,calc((100dvh - 330px) * .714)));
+  aspect-ratio:5/7;margin:12px auto 0;border:4px solid var(--ink);border-radius:20px;overflow:hidden;background:#9ADBA6;touch-action:none;box-shadow:0 6px 0 var(--ink);flex:none}
+.mc{position:relative;display:grid;place-items:center;font-weight:800;min-width:0;min-height:0;font-size:calc(var(--cs,60px) * .42)}
+.mc.wall{opacity:.85}
+.mc.castle{background:#CDB9A3;box-shadow:inset 0 -4px 0 rgba(43,37,80,.18)}
+.mc.path,.mc.op,.mc.start,.mc.goal{background:#FFF3D1;margin:2px;border-radius:12px}
+.mc.start{background:#F4E3B4}
+.mc.op{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.mc.op b{font-size:calc(var(--cs,60px) * .36)}
+.mc.op i{font-style:normal;font-size:calc(var(--cs,60px) * .24)}
+.mc.plus{background:#C9F5D6;box-shadow:inset 0 0 0 3px #2EAA4F;color:#16753A}
+.mc.minus{background:#D4ECFF;box-shadow:inset 0 0 0 3px #1E90D6;color:#145F99}
+.mc.on{background:#FFE07A}
+.mc.plus.on{background:#7FE09C} .mc.minus.on{background:#86C8FF}
+.mc.goal{background:var(--yellow);box-shadow:inset 0 0 0 3.5px var(--ink)}
+.mc.goal .gn{font-size:calc(var(--cs,60px) * .5);line-height:1}
+.mc.goal.open{background:#7FE09C;animation:pop .5s}
+.mc.no{animation:shake .45s}
+.mc.hint:not(.op)::after{content:'';position:absolute;width:24%;height:24%;border-radius:50%;background:var(--pink);border:2px solid var(--ink);animation:pulse 1s ease-in-out infinite}
+.mc.op.hint{outline:3.5px dashed var(--pink);outline-offset:-7px}
+.tok{position:absolute;left:0;top:0;width:var(--cw,60px);height:var(--ch,60px);display:grid;place-items:center;transition:transform .14s ease-out;pointer-events:none;z-index:3}
+.tok .mon{--sz:calc(var(--cs,60px) * .84)}
+.tok .badge{position:absolute;top:-1px;right:-1px;min-width:calc(var(--cs,60px) * .44);height:calc(var(--cs,60px) * .44);padding:0 3px;border-radius:999px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:calc(var(--cs,60px) * .3);line-height:1;z-index:1}
+.tok.sel{z-index:4}
+.tok.sel .badge{background:var(--yellow)}
+.tok.dim{opacity:.5}
+.tok.glow .mon{animation:pulse 1s ease-in-out infinite}
+.badge.pop{animation:pop .35s}
+.mzbtns{display:flex;gap:10px;margin-top:6px;justify-content:center}
+.mzbtns .bigbtn{flex:1;max-width:180px;height:56px;font-size:1.25rem;padding:0 8px}
+#mzSay{min-height:2.4em;margin-top:8px;font-size:1.1rem}
+
 /* overlays */
 .overlay{position:fixed;inset:0;background:rgba(43,37,80,.6);display:grid;place-items:center;z-index:50;padding:16px}
 #win{z-index:40}
@@ -184,7 +230,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 <section class="screen" id="s-home">
   <div class="bar"><div class="mid"></div><div class="stars"><span aria-hidden="true">⭐</span><span class="sn">0</span></div></div>
   <div class="hero"><div class="mon" id="heroMon"></div><h1>Number Monsters</h1><p id="hello">Zap grumpy monsters with math!</p></div>
-  <button class="bigbtn yellow playbtn" id="playBtn">▶ Play</button>
+  <div class="bigrow">
+    <button class="bigbtn yellow" id="playBtn">⚔️ Battle<small>zap grumpy monsters</small></button>
+    <button class="bigbtn pink" id="mazeBtn">🧩 Maze<small>make the number</small></button>
+  </div>
   <div class="homegrid">
     <button class="tile" id="palBtn"><span class="ico">🎨</span>My Buddy<span class="sub">pick a monster &amp; hat</span></button>
     <button class="tile" id="bookBtn"><span class="ico">🐾</span>Monster Friends<span class="sub" id="friendCount">0 of 16</span></button>
@@ -233,6 +282,20 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
     <div class="sum" id="sum"></div>
     <div class="choices" id="choices"></div>
     <div class="say" id="say"></div>
+  </div>
+</section>
+
+<!-- MONSTER MAZE -->
+<section class="screen" id="s-maze" hidden>
+  <div class="bar"><button class="rbtn" data-act="home" aria-label="Home">🏠</button><div class="mid" id="mzTitle">🧩 Monster Maze</div><div class="stars"><span aria-hidden="true">⭐</span><span class="sn">0</span></div></div>
+  <div class="mzlv" id="mzLv"></div>
+  <div class="mzhead"><div class="mzgoal" aria-label="Target number">🏰 <span id="mzT"></span></div><div class="mzeq" id="mzEq"></div></div>
+  <div class="mboard" id="mboard"></div>
+  <div class="say" id="mzSay"></div>
+  <div class="mzbtns">
+    <button class="bigbtn" id="mzReset">↩️ Again</button>
+    <button class="bigbtn" id="mzHint" hidden>💡 Hint</button>
+    <button class="bigbtn yellow" id="mzNext" hidden>Next ▶</button>
   </div>
 </section>
 
@@ -327,6 +390,9 @@ function sfx(kind){
     else if (kind === 'boop') tone(260, 0, .18, 'sine', .08);
     else if (kind === 'munch') [300, 240, 320].forEach((f, i) => tone(f, i * .13, .09, 'square', .045));
     else if (kind === 'pick') tone(660, 0, .14, 'triangle', .09, 990);
+    else if (kind === 'step') tone(520, 0, .05, 'sine', .05);
+    else if (kind === 'up') { tone(440, 0, .12, 'triangle', .09, 660); tone(660, .1, .14, 'triangle', .09, 990); }
+    else if (kind === 'splash') { tone(700, 0, .18, 'sine', .08, 220); tone(1200, .03, .08, 'sine', .03, 500); }
   } catch (e){}
 }
 
@@ -631,7 +697,7 @@ function go(name, arg){
   $('#win').hidden = true;
   $$('.screen').forEach(s => { s.hidden = s.id !== 's-' + name; });
   scrollTo(0, 0);
-  ({ home, pal: palStart, map: mapStart, book: bookStart, fight: fightStart })[name](arg);
+  ({ home, pal: palStart, map: mapStart, book: bookStart, fight: fightStart, maze: mazeStart })[name](arg);
 }
 $$('[data-act="home"]').forEach(b => { b.onclick = () => go('home'); });
 $$('[data-act="map"]').forEach(b => { b.onclick = () => go('map'); });
@@ -649,10 +715,10 @@ function home(){
   $('#heroMon').innerHTML = monHTML(PALS[S.pal ?? 0], 'happy', 1, S.pal === null ? '' : S.hat);
   $('#hello').textContent = `Hi ${S.name}! Zap grumpy monsters with math!`;
   $('#friendCount').textContent = `${friends()} of ${FOES.length}`;
-  $('#playBtn').textContent = friends() ? '▶ Play' : '▶ Start';
   paintGrown();
 }
 $('#playBtn').onclick = () => { sfx('pick'); go(S.pal === null ? 'pal' : 'map'); };
+$('#mazeBtn').onclick = () => { sfx('pick'); go('maze'); };
 $('#palBtn').onclick = () => go('pal');
 $('#bookBtn').onclick = () => go('book');
 $('#voiceBtn').onclick = () => { S.voice = !S.voice; own.set('voice', S.voice); paintGrown(); if (S.voice) talk('Voice on!'); else hush(); };
@@ -933,6 +999,276 @@ async function winFight(my){
   await talk(...lines);
   if (my === screenId) flushSticker();
 }
+
+/* =================== MONSTER MAZE ===================
+   Monsters carry a number. Drag one along the path to the castle door: every green ladder adds,
+   every blue swim takes away. The door opens only if the monster arrives with exactly the target.
+   Board: 5 columns x 7 rows. Row 0 is the castle with the door in the middle, row 1 is an open
+   corridor, rows 2-5 have three lanes (columns 0, 2, 4) joined by a few crossings, and the
+   monsters wait at the bottom of their lanes in row 6. */
+const MC = 5, MR = 7;
+const MZL = [
+  { mons: 2, ops: 1, mag: 2, minus: false, cross: 0, max: 10 },  /* pick the right monster */
+  { mons: 1, ops: 1, mag: 3, minus: false, cross: 1, max: 10 },  /* pick the right path */
+  { mons: 2, ops: 1, mag: 2, minus: true,  cross: 0, max: 10 },  /* swims take away */
+  { mons: 3, ops: 1, mag: 3, minus: true,  cross: 0, max: 10 },
+  { mons: 1, ops: 2, mag: 2, minus: true,  cross: 2, max: 10 },
+  { mons: 2, ops: 2, mag: 3, minus: true,  cross: 1, max: 12 },
+  { mons: 3, ops: 2, mag: 3, minus: true,  cross: 2, max: 15 },
+  { mons: 3, ops: 2, mag: 4, minus: true,  cross: 2, max: 20 },
+];
+const MZ_NEED = 3; /* mazes to finish before the next level opens */
+const MZ_DECO = ['🌳', '🌲', '🪨', '🌷', '🌼', '🍄'];
+S.mz = Object.assign({ top: 0, cur: 0, done: {} }, own.get('mz', {}));
+let MZ = null, mzIntro = false;
+
+const nbrs = i => { const c = i % MC, r = (i / MC) | 0, o = []; if (r > 0) o.push(i - MC); if (r < MR - 1) o.push(i + MC); if (c > 0) o.push(i - 1); if (c < MC - 1) o.push(i + 1); return o; };
+/* every way monster mi can walk to the door without stepping on a cell twice or dropping below 0.
+   lc = how twisty the way is: +1 for each crossing, +2 for each step back down. */
+function mzPaths(M, mi){
+  const start = M.mons[mi].i, out = [], seen = new Set([start]), path = [start];
+  (function dfs(i, v, lc){
+    if (out.length > 3000) return;
+    if (M.cells[i].t === 'goal'){ out.push({ path: [...path], v, lc }); return; }
+    for (const j of nbrs(i)){
+      const t = M.cells[j].t;
+      if (t === 'wall' || t === 'start' || seen.has(j)) continue;
+      const nv = v + (M.cells[j].op || 0); if (nv < 0 || nv > 20) continue;
+      const rj = (j / MC) | 0, cj = j % MC;
+      seen.add(j); path.push(j);
+      dfs(j, nv, lc + (rj > ((i / MC) | 0) ? 2 : 0) + (rj >= 2 && rj <= 5 && (cj === 1 || cj === 3) ? 1 : 0));
+      path.pop(); seen.delete(j);
+    }
+  })(start, M.mons[mi].v, 0);
+  return out;
+}
+function mzGen(L){
+  const id = (c, r) => r * MC + c;
+  let fallback = null;
+  for (let t = 0; t < 400; t++){
+    const cells = Array.from({ length: MC * MR }, () => ({ t: 'wall' }));
+    cells[id(2, 0)].t = 'goal';
+    for (let c = 0; c < MC; c++) cells[id(c, 1)].t = 'path';
+    for (const c of [0, 2, 4]) for (let r = 2; r <= 5; r++) cells[id(c, r)].t = 'path';
+    const mkOp = () => { const n = rand(1, L.mag); return L.minus && Math.random() < .45 ? -n : n; };
+    const lanes = L.mons === 1 ? [2] : L.mons === 2 ? pick([[0, 2], [0, 4], [2, 4]]) : [0, 2, 4], useful = new Set(lanes);
+    shuffle([2, 3, 4, 5]).slice(0, L.cross).forEach(r => {
+      const cc = pick([1, 3]), x = cells[id(cc, r)]; x.t = 'path'; if (Math.random() < .5){ x.t = 'op'; x.op = mkOp(); }
+      useful.add(cc - 1); useful.add(cc + 1);
+    });
+    /* a lane with no monster and no crossing would only be a dead end, so it becomes scenery */
+    for (const c of [0, 2, 4]){
+      if (!useful.has(c)){ for (let r = 2; r <= 5; r++) cells[id(c, r)].t = 'wall'; continue; }
+      shuffle([2, 3, 4, 5]).slice(0, L.ops).forEach(r => { Object.assign(cells[id(c, r)], { t: 'op', op: mkOp() }); });
+    }
+    /* and the top corridor stops where the last used lane is */
+    const lo = Math.min(2, ...useful), hi = Math.max(2, ...useful);
+    for (let c = 0; c < MC; c++) if (c < lo || c > hi) cells[id(c, 1)].t = 'wall';
+    if (L.minus && !cells.some(x => x.op < 0)) continue;
+    const vals = shuffle([1, 2, 3, 4, 5, 6]).slice(0, L.mons), looks = shuffle([...PALS, ...FOES]).slice(0, L.mons);
+    const mons = lanes.map((c, k) => { cells[id(c, 6)].t = 'start'; return { i: id(c, 6), v: vals[k], look: looks[k] }; });
+    cells.forEach((x, i) => { if (x.t === 'wall' && i >= MC) x.deco = Math.random() < .7 ? pick(MZ_DECO) : ''; });
+    const M = { cells, mons };
+    const allowed = L.cross ? 1 : 0, simple = [];
+    let everyone = true;
+    mons.forEach((m, mi) => { const ps = mzPaths(M, mi).map(p => ({ ...p, mi })).filter(p => p.lc <= allowed); if (!ps.length) everyone = false; simple.push(...ps); });
+    if (!everyone) continue;
+    /* the target: a number some easy way reaches, but at most half of the easy ways do */
+    const byV = new Map(); simple.forEach(p => { if (!byV.has(p.v)) byV.set(p.v, []); byV.get(p.v).push(p); });
+    const inRange = [...byV.entries()].filter(([v]) => v >= 1 && v <= L.max && !mons.some(m => m.v === v));
+    const cands = inRange.filter(([, ps]) => ps.length / simple.length <= .5), use = cands.length ? cands : inRange;
+    if (!use.length) continue;
+    const few = Math.min(...use.map(([, ps]) => ps.length));
+    const [T, ps] = pick(use.filter(([, p]) => p.length === few));
+    const sol = ps.slice().sort((a, b) => a.lc - b.lc || a.path.length - b.path.length)[0];
+    const out = { cells, mons, T, sol };
+    if (cands.length) return out;
+    fallback = fallback || out;
+  }
+  return fallback || mzGen(MZL[0]);
+}
+
+/* ---------- screen ---------- */
+function mazeStart(){
+  if (S.mz.cur > S.mz.top) S.mz.cur = S.mz.top;
+  newMaze();
+}
+function paintLv(){
+  const box = $('#mzLv'); box.innerHTML = '';
+  MZL.forEach((_, k) => {
+    const locked = k > S.mz.top, b = el('button', (k === S.mz.cur ? 'on ' : '') + ((S.mz.done[k] || 0) >= MZ_NEED ? 'done ' : '') + (locked ? 'locked' : ''), locked ? '🔒' : k + 1);
+    b.setAttribute('aria-label', 'Level ' + (k + 1) + (locked ? ' (locked)' : ''));
+    b.onclick = () => {
+      if (locked){ sfx('boop'); talk(`Finish ${MZ_NEED} mazes to open the next level!`); return; }
+      S.mz.cur = k; own.set('mz', S.mz); sfx('pick'); newMaze();
+    };
+    box.appendChild(b);
+  });
+  const n = Math.min(MZ_NEED, S.mz.done[S.mz.cur] || 0);
+  $('#mzTitle').textContent = `🧩 Level ${S.mz.cur + 1} · ${'⭐'.repeat(n)}${'☆'.repeat(MZ_NEED - n)}`;
+}
+function newMaze(){
+  const lv = S.mz.cur, L = MZL[lv], M = mzGen(L);
+  MZ = { M, L, lv, sel: -1, path: [], val: 0, over: false, tries: 0, hint: 0, drag: false, refused: 0 };
+  paintLv();
+  const b = $('#mboard'); b.innerHTML = '';
+  M.cells.forEach((c, i) => {
+    const d = el('div', 'mc ' + (c.t === 'op' ? 'op ' + (c.op > 0 ? 'plus' : 'minus') : c.t) + (c.t === 'wall' && i < MC ? ' castle' : ''));
+    if (c.t === 'wall') d.textContent = c.deco || (i === 0 || i === MC - 1 ? '🚩' : '');
+    if (c.t === 'op') d.innerHTML = `<b>${c.op > 0 ? '+' : '−'}${Math.abs(c.op)}</b><i>${c.op > 0 ? '🪜' : '🌊'}</i>`;
+    if (c.t === 'goal') d.innerHTML = `<span class="gn">${M.T}</span>`;
+    c.el = d; b.appendChild(d);
+  });
+  M.mons.forEach(m => {
+    const t = el('div', 'tok'); t.innerHTML = `<div class="mon">${monSVG(m.look, 'happy', 1)}</div><span class="badge">${m.v}</span>`;
+    m.el = t; b.appendChild(t);
+  });
+  $('#mzT').textContent = M.T;
+  $('#mzNext').hidden = true; $('#mzHint').hidden = true; $('#mzReset').hidden = false;
+  $('#mzSay').textContent = M.mons.length > 1 ? `Which monster can make ${M.T}?` : `Which way makes ${M.T}?`;
+  mzPaint(); requestAnimationFrame(mzLayout);
+  const lines = [`Make ${M.T}!`];
+  if (!mzIntro){
+    lines[0] = `Get a monster to the castle with exactly ${M.T}!`;
+    lines.push('Drag a monster along the path.', L.minus ? 'Green ladders add. Blue water takes away.' : 'Green ladders add.');
+    mzIntro = true;
+  } else if (lv === 2 && !(S.mz.done[2] > 0)) lines.push('Watch out! Blue water takes away.');
+  talk(...lines);
+}
+function mzLayout(){
+  if (!MZ) return;
+  const b = $('#mboard'), cw = b.clientWidth / MC, ch = b.clientHeight / MR;
+  if (!cw) return;
+  b.style.setProperty('--cs', Math.min(cw, ch) + 'px'); b.style.setProperty('--cw', cw + 'px'); b.style.setProperty('--ch', ch + 'px');
+  MZ.cw = cw; MZ.ch = ch;
+  MZ.M.mons.forEach((m, k) => { const at = k === MZ.sel ? MZ.path[MZ.path.length - 1] : m.i; m.el.style.transform = `translate(${(at % MC) * cw}px,${((at / MC) | 0) * ch}px)`; });
+}
+addEventListener('resize', () => { if (!$('#s-maze').hidden) mzLayout(); });
+
+const mzOps = () => MZ.path.map(i => MZ.M.cells[i].op || 0).filter(Boolean);
+function eqText(){
+  if (MZ.sel < 0) return 'Pick a monster!';
+  const m = MZ.M.mons[MZ.sel], ops = mzOps();
+  return ops.length ? `${m.v} ${ops.map(o => (o > 0 ? '+ ' : '− ') + Math.abs(o)).join(' ')} = ${MZ.val}` : `${m.v}`;
+}
+function eqWords(){
+  const m = MZ.M.mons[MZ.sel], ops = mzOps();
+  return ops.length ? `${m.v} ${ops.map(o => (o > 0 ? 'plus ' : 'take away ') + Math.abs(o)).join(' ')} is ${MZ.val}.` : `${MZ.val}.`;
+}
+/* redraws the trail, the moving monster, its number and the sum */
+function mzPaint(){
+  const M = MZ.M, on = new Set(MZ.path);
+  M.cells.forEach((c, i) => c.el.classList.toggle('on', on.has(i) && c.t !== 'start'));
+  if (MZ.sel >= 0) MZ.val = M.mons[MZ.sel].v + mzOps().reduce((a, b) => a + b, 0);
+  M.mons.forEach((m, k) => {
+    m.el.classList.toggle('sel', k === MZ.sel); m.el.classList.toggle('dim', MZ.sel >= 0 && k !== MZ.sel);
+    m.el.querySelector('.badge').textContent = k === MZ.sel ? MZ.val : m.v;
+  });
+  $('#mzEq').textContent = eqText();
+  mzLayout();
+}
+function pickMon(mi){
+  const m = MZ.M.mons[mi];
+  MZ.sel = mi; MZ.path = [m.i]; MZ.val = m.v;
+  mzPaint(); sfx('pick');
+  talk(`${m.v}!`);
+}
+const canEnter = j => j >= 0 && j < MC * MR && !MZ.path.includes(j) && MZ.M.cells[j].t !== 'wall' && MZ.M.cells[j].t !== 'start';
+function enter(j){
+  const c = MZ.M.cells[j], op = c.op || 0, old = MZ.val, nv = old + op;
+  if (nv < 0){
+    restart(c.el, 'no'); sfx('boop');
+    if (MZ.refused !== j){ MZ.refused = j; $('#mzSay').textContent = `${old} take away ${-op}? Not enough! Try another way.`; talk(`${old} take away ${-op}? Not enough! Try another way.`); }
+    return false;
+  }
+  MZ.path.push(j); mzPaint();
+  if (op){
+    sfx(op > 0 ? 'up' : 'splash'); restart(MZ.M.mons[MZ.sel].el.querySelector('.badge'), 'pop');
+    $('#mzSay').textContent = `${old} ${op > 0 ? '+' : '−'} ${Math.abs(op)} = ${nv}`;
+    talk(`${old} ${op > 0 ? 'plus' : 'take away'} ${Math.abs(op)} is ${nv}.`);
+  } else sfx('step');
+  if (c.t === 'goal') mzArrive();
+  return true;
+}
+/* moves the monster toward the cell under the finger, one step at a time */
+function dragTo(i){
+  const P = MZ.path, back = P.indexOf(i);
+  if (back >= 0){ if (back < P.length - 1){ P.length = back + 1; MZ.refused = 0; mzPaint(); sfx('step'); } return; }
+  const h = P[P.length - 1], dc = (i % MC) - (h % MC), dr = ((i / MC) | 0) - ((h / MC) | 0);
+  let seq = null;
+  if (Math.abs(dc) + Math.abs(dr) === 1) seq = [i];
+  else if ((dc === 0 && Math.abs(dr) === 2) || (dr === 0 && Math.abs(dc) === 2)) seq = [h + dc / 2 + (dr / 2) * MC, i];
+  else if (Math.abs(dc) === 1 && Math.abs(dr) === 1){ const ok = [h + dc, h + dr * MC].filter(canEnter); if (ok.length === 1) seq = [ok[0], i]; }
+  if (!seq) return;
+  for (const j of seq){ if (MZ.over || !canEnter(j) || !enter(j)) return; }
+}
+function cellAt(e){
+  const b = $('#mboard'), r = b.getBoundingClientRect();
+  const c = Math.floor((e.clientX - r.left - b.clientLeft) / MZ.cw), w = Math.floor((e.clientY - r.top - b.clientTop) / MZ.ch);
+  return c < 0 || c >= MC || w < 0 || w >= MR ? -1 : w * MC + c;
+}
+(() => {
+  const b = $('#mboard');
+  b.addEventListener('pointerdown', e => {
+    if (!MZ || MZ.over) return;
+    e.preventDefault(); mzLayout();
+    const i = cellAt(e); if (i < 0) return;
+    const mi = MZ.M.mons.findIndex(m => m.i === i);
+    if (mi >= 0) pickMon(mi);
+    else if (MZ.sel < 0){ sfx('boop'); talk('Pick a monster first!'); return; }
+    else if (i !== MZ.path[MZ.path.length - 1]) dragTo(i);
+    MZ.drag = true; try { b.setPointerCapture(e.pointerId); } catch (err){}
+  });
+  b.addEventListener('pointermove', e => { if (!MZ || !MZ.drag || MZ.over) return; const i = cellAt(e); if (i >= 0) dragTo(i); });
+  const up = () => { if (MZ) MZ.drag = false; };
+  b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+})();
+
+async function mzArrive(){
+  const my = screenId, M = MZ.M, m = M.mons[MZ.sel], words = eqWords();
+  MZ.over = true; MZ.drag = false;
+  if (MZ.val === M.T){
+    M.cells[M.sol.path[M.sol.path.length - 1]].el.classList.add('open');
+    restart(m.el.querySelector('.mon'), 'joy'); sfx('yay'); confetti();
+    $('#mzSay').textContent = `🎉 ${eqText()}. The door opens!`;
+    const d = S.mz.done; d[MZ.lv] = (d[MZ.lv] || 0) + 1;
+    let up = false;
+    if (d[MZ.lv] >= MZ_NEED && S.mz.top === MZ.lv && MZ.lv < MZL.length - 1){ S.mz.top++; S.mz.cur = S.mz.top; up = true; }
+    own.set('mz', S.mz); giveStars(1);
+    paintLv(); if (up) $('#mzTitle').textContent = '🧩 Level up!';
+    $('#mzNext').hidden = false; $('#mzHint').hidden = true; $('#mzReset').hidden = true;
+    M.mons.forEach(x => x.el.classList.remove('glow')); M.cells.forEach(c => c.el.classList.remove('hint'));
+    await talk(`${words} You did it!`, up ? `Level up! Level ${S.mz.top + 1} is open!` : '');
+    if (my === screenId && MZ && MZ.M === M) flushSticker();
+  } else {
+    MZ.tries++;
+    sfx('ouch'); restart(m.el.querySelector('.mon'), 'hit');
+    $('#mzSay').textContent = `Oops! ${eqText()}, not ${M.T}. Try another way!`;
+    await talk(`Oops! ${words} We need ${M.T}.`, MZ.tries === 1 ? (M.mons.length > 1 ? 'Try another monster, or another way!' : 'Try another way!') : '');
+    if (my !== screenId || !MZ || MZ.M !== M) return;
+    MZ.over = false; MZ.sel = -1; MZ.path = []; MZ.refused = 0; mzPaint();
+    $('#mzHint').hidden = false;
+    if (MZ.tries >= 3) showHint(2);
+  }
+}
+function showHint(level){
+  const s = MZ.M.sol;
+  MZ.hint = Math.max(MZ.hint, MZ.M.mons.length === 1 ? 2 : level);
+  MZ.M.mons[s.mi].el.classList.add('glow');
+  if (MZ.hint >= 2) s.path.forEach(i => { const t = MZ.M.cells[i].t; if (t !== 'start' && t !== 'goal') MZ.M.cells[i].el.classList.add('hint'); });
+}
+$('#mzHint').onclick = () => {
+  if (!MZ || MZ.over) return;
+  showHint(MZ.hint + 1);
+  const m = MZ.M.mons[MZ.M.sol.mi];
+  talk(MZ.hint >= 2 ? (MZ.M.mons.length > 1 ? `Take the ${m.v} monster along the pink dots!` : 'Follow the pink dots!') : `Try the monster with ${m.v}!`);
+};
+$('#mzReset').onclick = () => {
+  if (!MZ || MZ.over) return;
+  MZ.sel = -1; MZ.path = []; MZ.refused = 0; mzPaint(); sfx('step');
+  $('#mzSay').textContent = `Make ${MZ.M.T}!`; talk(`Make ${MZ.M.T}!`);
+};
+$('#mzNext').onclick = () => { sfx('pick'); newMaze(); };
 
 /* ---------- start ---------- */
 renderStars();
