@@ -7,7 +7,7 @@
 No sign-up. No ads. Nothing to install. Open a link and play.
 
 [![Play now](https://img.shields.io/badge/▶_Play_now-pankaj2934.github.io-F5B301?style=for-the-badge)](https://pankaj2934.github.io/)
-![Pages](https://img.shields.io/badge/games-21-2F80ED?style=for-the-badge)
+![Pages](https://img.shields.io/badge/games-22-2F80ED?style=for-the-badge)
 ![Works on](https://img.shields.io/badge/works_on-phone_·_tablet_·_laptop-1F9D63?style=for-the-badge)
 
 </div>
@@ -18,6 +18,7 @@ No sign-up. No ads. Nothing to install. Open a link and play.
 
 | | Game | What you learn |
 |:-:|---|---|
+| 🍫 | **[Fraction Builder](https://pankaj2934.github.io/fractionadd.html)** | Made for Aadvik's Kumon page on adding fractions with different denominators, and built for visual learners. Stack **LCM Towers** until two towers are the same height, watch two frogs hop to find the LCD, then cut fraction bars into same-size pieces, add them, glue them back together to simplify, and turn extra pieces into a mixed number. Starts with problems (7) to (12) from the page. |
 | 👹 | **[Number Monsters](https://pankaj2934.github.io/monsters.html)** | Made for Kiyansh, inspired by Monster Math. Pick a monster buddy and zap grumpy monsters by getting the math right: counting, what comes next, adding and taking away to 10, doubles, make 10 and teen numbers. 16 battles across 4 worlds, with bosses and hats to win. A wrong answer is worked out with pictures and counted out loud, and every beaten monster becomes a friend. **New: 🧩 Monster Maze.** Drag a number monster through a maze of ladders (add) and swims (take away) so it reaches the castle door with exactly the target number. 8 levels, from picking the right monster to picking the right path. |
 | 🕳️ | **[Hungry Hole](https://pankaj2934.github.io/hole.html)** | Made for Kiyansh, inspired by hole.io. Eat the whole park, from flowers up to trees, buses and houses! The mission things (a letter, a first sound, numbers in order, counting by 5s, a colour or a shape) make the hole grow super fast, and every bite is named out loud. Ends with a quick "look in the belly" counting question. |
 | 📖 | **[Story Problem Quest](https://pankaj2934.github.io/division.html)** | Redesigned for Aadvik. 13 levels of word problems that get harder step by step, up to division with remainders and two-step problems. Fresh questions every day, with clues and worked steps for wrong answers. |
@@ -67,6 +68,7 @@ No sign-up. No ads. Nothing to install. Open a link and play.
 | 🔍 | [Divisibility Detective](https://pankaj2934.github.io/divide.html) | Learn one trick at a time (last-digit torch, digit blender, last-two snip, zig-zag…), answer yes/no to win a gold badge per rule, then sort numbers into every basket they fit. |
 | 🕵️ | [Fraction Detective](https://pankaj2934.github.io/fractionnew.html) | Simplify fractions using divisibility clues. |
 | 🧩 | [GCF Quest](https://pankaj2934.github.io/gcf.html) | List factors (factor pairs light up together), find common factors on a Venn diagram, pick the GCF and use it to reduce a fraction in one step. |
+| 🍫 | [Fraction Builder](https://pankaj2934.github.io/fractionadd.html) | Find the LCM with block towers and a hopping number line, then add fractions with different denominators by cutting bars into same-size pieces. Quick Fire shows the whole working with bars when an answer is wrong. |
 | 🪜 | [HCF Tricks](https://pankaj2934.github.io/hcf.html) | Use the Ladder and Remainder tricks to find the HCF. |
 
 ### 🔤 Letters and words
@@ -84,7 +86,7 @@ No sign-up. No ads. Nothing to install. Open a link and play.
 ## 🧭 Learning path
 
 ```
-👾 Letter sounds  →  ✏️ Tracing  →  🍎 Count & Compare  →  👹 Add & take away  →  🖐️ Count by 5s  →  ✖️ Times tables  →  ➗ Word problems  →  🍕 Fractions  →  🔍 Divisibility tricks  →  🕵️ Simplifying  →  🧩 GCF  →  🪜 HCF
+👾 Letter sounds  →  ✏️ Tracing  →  🍎 Count & Compare  →  👹 Add & take away  →  🖐️ Count by 5s  →  ✖️ Times tables  →  ➗ Word problems  →  🍕 Fractions  →  🔍 Divisibility tricks  →  🕵️ Simplifying  →  🧩 GCF  →  🍫 LCM & adding fractions  →  🪜 HCF
 ```
 
 ---
@@ -96,7 +98,7 @@ No sign-up. No ads. Nothing to install. Open a link and play.
 - ✏️ **Set your own problems.** Many games let you type in your own numbers: look for **"Mine"** or **"My numbers"**.
 - 🔇 **Sensory friendly.** In HCF Tricks, sound and animations start **off**. Turn them on with the buttons at the top.
 - 🗣️ **Explained out loud.** In Divisibility Detective, a wrong answer replays the trick step by step in a slow voice. Open **⚙️ Grown-ups** to set the number size, the voice speed and which rules Basket Sort uses.
-- 🧩 **Kumon friendly.** GCF Quest starts with 12 and 18, the same numbers as Kumon D200b. Type in **"My numbers"** to practise any pair up to 100.
+- 🧩 **Kumon friendly.** GCF Quest starts with 12 and 18, the same numbers as Kumon D200b. Type in **"My numbers"** to practise any pair up to 100. Fraction Builder starts with problems (7) to (12) from the adding-fractions page and writes each answer the Kumon way: 2/9 + 1/18 = 4/18 + 1/18 = 5/18. Type your own problem under **"My problem"**.
 - ⭐ **Shared stickers.** Stars from Trace with Buddy, Munchy's Letter Sounds, High Five Hop, Hungry Hole and Number Monsters add up to the same sticker book.
 - ⏱️ **Gentle timer.** Number Monsters has a timer like the app, but it only starts after the question is read out and running out just costs a heart. Tap **⏱️ Timer on** on the home screen to turn it off. Missed facts come back in later battles.
 - 🎙️ **Your voice, your accent.** In Munchy's Letter Sounds, open **⚙️ Grown-ups** to pick which letters to practise and to record each letter sound yourself.
