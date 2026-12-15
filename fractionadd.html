@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fraction Builder: see the LCM with block towers and hopping number lines, then add fractions with different denominators by cutting fraction bars into same-size pieces.">
+<meta name="theme-color" content="#FFF7E8">
+<title>Fraction Builder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%AB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF7E8; --ink:#2A2F4A; --muted:#646A85; --card:#FFFFFF;
+  --a:#3D7BE0; --a-bg:#E2EDFC; --a-mid:#86ACEE; --b:#E0703D; --b-bg:#FDE9DD; --b-mid:#F2A27A;
+  --both:#2E9D63; --both-bg:#DFF4E8; --both-mid:#6FCB98; --bad:#D04B4B; --bad-bg:#FCE4E4;
+  --gold:#F4B930; --gold-bg:#FFF1C9;
+  --r:18px; --fd:'Fredoka','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;color:var(--ink);background:var(--bg);min-height:100vh;font-size:17px;line-height:1.45;overflow-x:hidden}
+h1,h2,h3{font-family:var(--fd);font-weight:600;margin:0 0 .35em;line-height:1.15}
+p{margin:.4em 0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 48px}
+.muted{color:var(--muted)}
+.ca{color:var(--a)} .cb{color:var(--b)} .cboth{color:var(--both)}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:50px;height:50px;border-radius:14px;background:var(--gold);border:2.5px solid var(--ink);display:grid;place-items:center;font-size:27px;flex:none}
+h1{font-size:clamp(1.5rem,5.5vw,2rem);margin:0}
+.sub{color:var(--muted);font-size:.92rem}
+.hud{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 12px;font-family:var(--fd);font-weight:600}
+.pill.btn{cursor:pointer}
+.card{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r);padding:18px;box-shadow:0 5px 0 var(--ink);margin-bottom:16px}
+
+/* buttons */
+.big{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2.5px solid var(--ink);border-radius:14px;padding:11px 18px;background:var(--gold);font-family:var(--fd);font-weight:600;font-size:1.1rem;box-shadow:0 4px 0 var(--ink);transition:transform .08s}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.big.alt{background:#fff} .big.blue{background:var(--a-bg)} .big.orange{background:var(--b-bg)} .big.green{background:var(--both-bg)}
+.big:disabled{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.mid{justify-content:center}
+
+/* menu */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mode{text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:var(--r);padding:16px;box-shadow:0 5px 0 var(--ink)}
+.mode .em{font-size:2.1rem}
+.mode h3{margin:.2em 0}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lv{border:2.5px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff;font-family:var(--fd);font-weight:600;font-size:.95rem}
+.lv.on{background:var(--ink);color:#fff}
+.mine{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.mine .frac{font-size:1rem}
+input.num{font-family:var(--fd);font-size:1.2rem;font-weight:600;text-align:center;border:2.5px solid var(--ink);border-radius:10px;padding:3px;width:54px;background:#fff;color:var(--ink)}
+input.num:focus{outline:3px solid var(--gold);outline-offset:1px}
+
+/* fractions */
+.frac{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--fd);font-weight:600;font-size:1.7rem;line-height:1.1;vertical-align:middle}
+.frac .bar{width:100%;min-width:30px;height:3px;background:var(--ink);border-radius:2px;margin:3px 0}
+.mixed{display:inline-flex;align-items:center;gap:3px;font-family:var(--fd);font-weight:600}
+.mixed>.w{font-size:1.9rem}
+
+/* the worksheet line, always on top */
+.kline{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;font-family:var(--fd);font-weight:600;font-size:1.4rem;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:8px 10px;box-shadow:0 4px 0 var(--ink);margin-bottom:14px}
+.kline .frac{font-size:1.35rem}
+.kline .tag{font-size:.9rem;color:var(--muted);margin-right:4px}
+.blank{display:inline-block;min-width:26px;height:24px;border:2px dashed #A8ACBF;border-radius:6px}
+.kline .new{color:var(--both);animation:pop .5s}
+.kline .ans{background:var(--both-bg);border-radius:10px;padding:0 6px}
+
+/* steps bar */
+.steps{display:flex;gap:6px;margin-bottom:12px}
+.steps span{flex:1;min-width:0;border-radius:99px;background:#fff;border:2px solid var(--ink);font-size:.72rem;font-family:var(--fd);font-weight:600;text-align:center;padding:1px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps span.done{background:var(--both-bg);border-color:var(--both)}
+.steps span.now{background:var(--gold)}
+
+.say{background:var(--gold-bg);border:2px dashed #C99A1E;border-radius:14px;padding:10px 12px;margin:10px 0;min-height:48px}
+.say.good{background:var(--both-bg);border-color:var(--both)}
+.say.bad{background:var(--bad-bg);border-color:var(--bad)}
+.say .frac{font-size:1.15rem}
+
+/* fraction bars */
+.fbars{display:grid;gap:10px;margin:12px 0}
+.fb{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center}
+.fb .lab{text-align:center;font-family:var(--fd);font-weight:600}
+.fb .lab .frac{font-size:1.3rem}
+.fbs{display:grid;gap:6px;min-width:0}
+.fbar{display:flex;height:42px;border:2.5px solid var(--ink);border-radius:9px;overflow:hidden;background:#fff;width:100%}
+.fbar i{flex:1 1 0;min-width:0;position:relative;border-left:1.5px solid rgba(42,47,74,.45);transition:background .35s,border-color .7s;font-style:normal}
+.fbar i:first-child{border-left:0!important}
+.fbar i.k{border-left:2.5px solid var(--ink)}
+.fbar.uncut i:not(.k){border-left-color:transparent}
+.fbar i.sa{background:var(--a-mid)} .fbar i.sb{background:var(--b-mid)} .fbar i.sg{background:var(--both-mid)}
+.fbar i b{position:absolute;inset:0;display:grid;place-items:center;font-size:.68rem;font-family:var(--fd);font-weight:600;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.fbar.snip{animation:snip .6s}
+@keyframes snip{30%{transform:scaleY(1.15)}}
+.whole{font-size:.8rem;font-family:var(--fd);color:var(--both);text-align:right;margin-top:-4px}
+.x2{display:inline-block;font-size:.8rem;background:var(--gold-bg);border:2px solid #C99A1E;border-radius:999px;padding:0 6px;margin:0 2px;font-family:var(--fd);vertical-align:middle}
+.sub-q{border-top:2px dashed #E1DCCB;margin-top:12px;padding-top:10px}
+.sub-q:first-of-type{border-top:0}
+
+/* number line hops */
+.hops{width:100%;height:auto;display:block;margin:6px 0;overflow:visible}
+.hop{fill:none;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .4s forwards}
+.hl{opacity:0;animation:fade .3s forwards;font-family:var(--fd);font-weight:600;font-size:13px;text-anchor:middle}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+.meet{animation:pop .6s}
+
+/* answers */
+.ansrow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0;font-family:var(--fd);font-size:1.6rem;font-weight:600}
+.slot{display:inline-grid;place-items:center;min-width:50px;height:48px;padding:0 6px;border:2.5px dashed var(--ink);border-radius:10px;background:#fff;font-family:var(--fd);font-size:1.55rem;font-weight:600;cursor:pointer;line-height:1}
+.frac .slot{min-width:46px;height:42px;font-size:1.4rem}
+.slot.on{border-style:solid;outline:3px solid var(--gold);outline-offset:1px;background:var(--gold-bg)}
+.slot.bad{background:var(--bad-bg);border-color:var(--bad);animation:shake .4s}
+.slot.nudge{animation:shake .4s}
+.slot.ok{background:var(--both-bg);border-color:var(--both);border-style:solid;outline:0}
+.slot.opt::after{content:'whole';position:absolute;font-size:.6rem;color:var(--muted);transform:translateY(26px)}
+.slot.opt{position:relative}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:8px auto 0}
+.key{height:50px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;font-family:var(--fd);font-weight:600;font-size:1.4rem;box-shadow:0 3px 0 var(--ink);padding:0}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.key.go{background:var(--both-bg)} .key.del{background:var(--bad-bg)}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.opt{border:2.5px solid var(--ink);border-radius:16px;background:#fff;padding:12px 8px;font-family:var(--fd);font-weight:600;font-size:1.5rem;box-shadow:0 4px 0 var(--ink)}
+.opt.yes{background:var(--both-bg);border-color:var(--both)}
+.opt.no{background:var(--bad-bg);border-color:var(--bad);animation:shake .4s}
+.opt.glow{animation:glow 1s ease-in-out infinite}
+.opt:disabled{opacity:.5} .opt.yes:disabled{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0;font-family:var(--fd);font-weight:600}
+.chips .lbl{min-width:34px}
+.chip{border:2px solid var(--ink);border-radius:8px;padding:0 7px;background:#fff;min-width:30px;text-align:center;animation:pop .3s}
+.chip.a{background:var(--a-bg)} .chip.b{background:var(--b-bg)} .chip.g{background:var(--both);color:#fff;border-color:var(--both)}
+.chip.x{opacity:.5;text-decoration:line-through}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes glow{50%{transform:scale(1.05);background:var(--gold-bg)}}
+
+/* towers */
+.twwrap{display:grid;grid-template-columns:30px 1fr;gap:4px;margin:38px 0 10px}
+.ruler{position:relative;height:300px}
+.ruler span{position:absolute;right:2px;transform:translateY(50%);font-size:.7rem;color:var(--muted);font-family:var(--fd)}
+.tw{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;height:300px;border-bottom:3px solid var(--ink);background:repeating-linear-gradient(to top,transparent 0,transparent calc(var(--u) - 1px),#EEE7D6 calc(var(--u) - 1px),#EEE7D6 var(--u))}
+.col{position:relative;cursor:pointer;border-radius:10px 10px 0 0}
+.col.no{animation:shake .4s}
+.blk{position:absolute;left:10%;right:10%;border:2.5px solid var(--ink);border-radius:8px;display:grid;place-items:center;font-family:var(--fd);font-weight:600;line-height:1;animation:drop .35s ease-out;overflow:hidden}
+.blk.a{background:var(--a-bg);color:var(--a)} .blk.b{background:var(--b-bg);color:var(--b)}
+@keyframes drop{from{transform:translateY(-50px);opacity:0}}
+.eqline{position:absolute;left:-4px;right:-4px;border-top:3px dashed var(--both);z-index:2;animation:fade .4s}
+.eqline span{position:absolute;left:50%;transform:translate(-50%,-115%);background:var(--both);color:#fff;border-radius:999px;padding:0 12px;font-family:var(--fd);font-weight:600;white-space:nowrap}
+.addrow{display:grid;grid-template-columns:30px 1fr 1fr;gap:4px 16px;margin-top:8px}
+.addrow .big{padding:10px 6px}
+
+.stars{font-size:2.4rem;letter-spacing:4px;text-align:center}
+.center{text-align:center}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.foot{text-align:center;color:var(--muted);font-size:.9rem;margin-top:16px}
+.foot a{color:var(--ink)}
+@media (max-width:420px){
+  .wrap{padding:12px 12px 40px}
+  .card{padding:13px}
+  .kline{font-size:1.2rem;gap:3px 6px;padding:6px 8px}
+  .kline .frac{font-size:1.15rem}
+  .fb{grid-template-columns:52px minmax(0,1fr);gap:6px}
+  .fbar{height:38px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hop{stroke-dashoffset:0}.hl{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🍫</div>
+      <div>
+        <h1>Fraction Builder</h1>
+        <div class="sub">LCM → same-size pieces → add → simplify</div>
+      </div>
+    </div>
+    <div class="hud">
+      <span class="pill" title="Stars earned">⭐ <span id="starTotal">0</span></span>
+      <button class="pill btn" id="soundBtn">🔊 Voice</button>
+      <button class="pill btn" id="homeBtn" hidden>🏠 Menu</button>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="card">
+      <h2>Hi Aadvik! 👋</h2>
+      <p>You can only add pieces that are the <b>same size</b>. Halves and thirds don't match, so we cut both into <b>sixths</b>. The smallest size that works for both is the <b>LCM</b> of the bottoms. We call it the <b>LCD</b>, the lowest common denominator.</p>
+      <div class="fbars" id="demoBars"></div>
+      <div class="row"><button class="big alt" id="demoBtn">✂️ Cut into sixths</button></div>
+      <div class="say" id="demoSay">1/2 and 1/3: the pieces are different sizes, so we can't add them yet.</div>
+    </div>
+    <div class="modes">
+      <div class="mode">
+        <div class="em">🧱</div>
+        <h3>LCM Towers</h3>
+        <p class="muted">Stack blocks on two towers until they are the same height. That height is the LCM.</p>
+        <div class="levels" id="twLevels">
+          <button class="lv on" data-lv="easy">🌱 One fits inside</button>
+          <button class="lv" data-lv="mid">🌿 Small</button>
+          <button class="lv" data-lv="hard">🌳 Big</button>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="big blue" id="startTowers">🧱 Build towers</button></div>
+      </div>
+      <div class="mode">
+        <div class="em">🍫</div>
+        <h3>Fraction Builder</h3>
+        <p class="muted">The worksheet step by step: find the LCD, cut into same-size pieces, add, then simplify.</p>
+        <div class="levels" id="qSets"></div>
+        <div class="row" style="margin-top:12px"><button class="big" id="startQuest">▶ Start building</button></div>
+        <div class="mine">
+          <span class="muted">My problem:</span>
+          <span class="frac"><input class="num" id="mA" type="number" inputmode="numeric" placeholder="5" aria-label="first numerator"><span class="bar"></span><input class="num" id="mB" type="number" inputmode="numeric" placeholder="6" aria-label="first denominator"></span>
+          <b>+</b>
+          <span class="frac"><input class="num" id="mC" type="number" inputmode="numeric" placeholder="2" aria-label="second numerator"><span class="bar"></span><input class="num" id="mD" type="number" inputmode="numeric" placeholder="9" aria-label="second denominator"></span>
+          <button class="big alt" id="startMine">Go</button>
+        </div>
+        <p class="muted" id="mineMsg" style="font-size:.9rem"></p>
+      </div>
+      <div class="mode">
+        <div class="em">⚡</div>
+        <h3>Quick Fire</h3>
+        <p class="muted">10 problems. Write the answer in simplest form, as a mixed number if it is more than 1. Miss one and you'll see it worked out with bars.</p>
+        <div class="levels" id="fSets"></div>
+        <div class="row" style="margin-top:12px"><button class="big green" id="startQuick">⚡ Play Quick Fire</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LCM TOWERS -->
+  <section id="towers" hidden>
+    <div class="card" id="twCard"></div>
+  </section>
+
+  <!-- FRACTION BUILDER -->
+  <section id="quest" hidden>
+    <div class="kline" id="kline"></div>
+    <div class="steps" id="steps"></div>
+    <div class="card" id="qCard"></div>
+  </section>
+
+  <!-- QUICK FIRE -->
+  <section id="quick" hidden>
+    <div class="card" id="fCard"></div>
+  </section>
+
+  <p class="foot"><a href="https://pankaj2934.github.io/">← All games</a></p>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const gcd = (a, b) => { while (b){ [a, b] = [b, a % b]; } return a; };
+const lcm = (a, b) => a / gcd(a, b) * b;
+const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const restart = (e, c) => { if (!e) return; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); };
+function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+const load = (k, d) => { try { const v = localStorage.getItem('fa_' + k); return v === null ? d : JSON.parse(v); } catch (e){ return d; } };
+const save = (k, v) => { try { localStorage.setItem('fa_' + k, JSON.stringify(v)); } catch (e){} };
+const fr = (n, d, cls = '') => `<span class="frac ${cls}"><span>${n}</span><span class="bar"></span><span>${d}</span></span>`;
+const mixedHTML = (w, n, d, cls = '') => n ? `<span class="mixed ${cls}"><span class="w">${w}</span>${fr(n, d)}</span>` : `<span class="mixed ${cls}"><span class="w">${w}</span></span>`;
+
+/* ---------- words for the voice ---------- */
+const ORD = { 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth', 10: 'tenth', 11: 'eleventh', 12: 'twelfth', 13: 'thirteenth', 14: 'fourteenth', 15: 'fifteenth', 16: 'sixteenth', 17: 'seventeenth', 18: 'eighteenth', 19: 'nineteenth', 20: 'twentieth', 30: 'thirtieth', 40: 'fortieth', 50: 'fiftieth', 60: 'sixtieth' };
+const TENS = { 20: 'twenty', 30: 'thirty', 40: 'forty', 50: 'fifty' };
+const ordinal = d => ORD[d] || (TENS[Math.floor(d / 10) * 10] + '-' + ORD[d % 10]);
+const dw = (d, many = true) => d === 2 ? (many ? 'halves' : 'half') : d === 4 ? (many ? 'quarters' : 'quarter') : ordinal(d) + (many ? 's' : '');
+const fw = (n, d) => `${n} ${dw(d, n !== 1)}`;
+const mw = (w, n, d) => n ? `${w} and ${fw(n, d)}` : `${w}`;
+
+/* ---------- sound and voice ---------- */
+let soundOn = load('voice', true), stars = load('stars', 0), voice = null, actx = null;
+const canSpeak = 'speechSynthesis' in window;
+function pickVoice(){ if (!canSpeak) return; const vs = speechSynthesis.getVoices(); voice = vs.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Google US|Aria|Jenny|Ava|Allison/i.test(v.name)) || vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; }
+if (canSpeak){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(t){
+  if (!canSpeak) return;
+  try { speechSynthesis.cancel(); if (!soundOn || !t) return; const u = new SpeechSynthesisUtterance(t); if (voice) u.voice = voice; u.lang = 'en-US'; u.rate = .92; speechSynthesis.speak(u); } catch (e){}
+}
+function sfx(kind){
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
+    const now = actx.currentTime;
+    const tone = (f, t, d, type = 'sine', v = .1, f2 = 0) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.setValueAtTime(f, now + t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + t + d); g.gain.setValueAtTime(.0001, now + t); g.gain.exponentialRampToValueAtTime(v, now + t + .02); g.gain.exponentialRampToValueAtTime(.0001, now + t + d); o.connect(g); g.connect(actx.destination); o.start(now + t); o.stop(now + t + d + .05); };
+    if (kind === 'good') { tone(660, 0, .15, 'triangle'); tone(880, .12, .2, 'triangle'); }
+    else if (kind === 'bad') tone(220, 0, .25, 'sine', .08, 160);
+    else if (kind === 'snip') { tone(1800, 0, .05, 'square', .03); tone(1300, .07, .05, 'square', .03); }
+    else if (kind === 'tick') tone(900, 0, .05, 'sine', .05);
+    else if (kind === 'block') tone(300, 0, .12, 'triangle', .1, 420);
+    else if (kind === 'yay') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .1, .25, 'triangle'));
+  } catch (e){}
+}
+function paintSound(){ $('soundBtn').textContent = soundOn ? '🔊 Voice' : '🔇 Voice'; }
+$('soundBtn').onclick = () => { soundOn = !soundOn; save('voice', soundOn); paintSound(); speak(soundOn ? 'Voice on.' : ''); };
+function addStars(n){ stars += n; save('stars', stars); $('starTotal').textContent = stars; }
+
+const cv = $('confetti'), cx = cv.getContext('2d'); let bits = [], raf = null;
+function confetti(){
+  const dpr = devicePixelRatio || 1; cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (let i = 0; i < 90; i++) bits.push({ x: innerWidth / 2, y: innerHeight * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 11 - 4, s: 6 + Math.random() * 6, r: Math.random() * 6, c: pick(['#3D7BE0', '#E0703D', '#2E9D63', '#F4B930', '#D04B4B']), life: 0 });
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  for (const p of bits){ p.vy += .33; p.x += p.vx; p.y += p.vy; p.r += .1; p.life++; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); }
+  bits = bits.filter(p => p.y < innerHeight + 40 && p.life < 200);
+  raf = bits.length ? requestAnimationFrame(tick) : null;
+  if (!raf) cx.clearRect(0, 0, innerWidth, innerHeight);
+}
+
+/* ---------- screens ---------- */
+let run = 0;
+const alive = t => t === run;
+function show(id){
+  run++; speak(''); document.onkeydown = null;
+  ['menu', 'towers', 'quest', 'quick'].forEach(s => { $(s).hidden = s !== id; });
+  $('homeBtn').hidden = id === 'menu'; scrollTo(0, 0);
+}
+$('homeBtn').onclick = () => show('menu');
+
+/* ---------- shared UI pieces ---------- */
+/* A row of fraction bars. segs = [{n, col}] shades pieces in order (spills into more bars past one whole).
+   k = a thick line every k pieces (the "big" pieces). cut:false hides the thin lines inside big pieces. */
+function barRow(lab, den, segs, o = {}){
+  const row = el('div', 'fb'), wrap = el('div', 'fbs'), cols = [];
+  segs.forEach(s => { for (let i = 0; i < s.n; i++) cols.push(s.col); });
+  const nb = Math.max(1, Math.ceil(cols.length / den), o.bars || 1), cells = [], bars = [];
+  for (let j = 0; j < nb; j++){
+    const B = el('div', 'fbar' + (o.cut === false ? ' uncut' : ''));
+    for (let i = 0; i < den; i++){
+      const c = el('i', i % (o.k || 1) === 0 ? 'k' : ''), col = cols[j * den + i];
+      if (col && !o.empty) c.classList.add('s' + col);
+      B.appendChild(c); cells.push(c);
+    }
+    wrap.appendChild(B); bars.push(B);
+    if (o.wholes && j < Math.floor(cols.length / den)) wrap.appendChild(el('div', 'whole', '= 1 whole ✓'));
+  }
+  const L = el('div', 'lab', lab);
+  row.append(L, wrap);
+  return { row, bars, cells, cols, lab: L };
+}
+async function fillCells(cells, cols, ms = 90){ for (let i = 0; i < cols.length; i++){ cells[i].classList.add('s' + cols[i]); sfx('tick'); await sleep(ms); } }
+function numberCells(cells, from, to, start = 1){ for (let i = from; i < to; i++){ cells[i].innerHTML = `<b>${start + i - from}</b>`; } }
+function sayBox(card){ const s = el('div', 'say'); card.appendChild(s); return s; }
+function tell(box, html, speech, kind = ''){ box.className = 'say' + (kind ? ' ' + kind : ''); box.innerHTML = html; speak(speech !== undefined ? speech : box.textContent); }
+function nextBtn(card, label = 'Next ▶'){
+  return new Promise(res => {
+    const r = el('div', 'row mid'), b = el('button', 'big', label);
+    b.onclick = () => { r.remove(); res(); };
+    r.appendChild(b); card.appendChild(r);
+    setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
+  });
+}
+function optionButtons(card, values, fmt = v => v){
+  const g = el('div', 'opts'), btns = values.map(v => { const b = el('button', 'opt', fmt(v)); b.dataset.v = v; g.appendChild(b); return b; });
+  card.appendChild(g);
+  return { g, btns, next: () => new Promise(res => btns.forEach(b => { b.onclick = () => { if (!b.disabled) res({ v: b.dataset.v, b }); }; })) };
+}
+/* on-screen number pad that types into .slot boxes; ✓ jumps to an empty box or submits */
+function keypad(card, slots, ready = ss => ss.findIndex(x => x.textContent === '')){
+  let cur = 0, resolver = null;
+  const focus = i => { cur = i; slots.forEach((s, j) => s.classList.toggle('on', j === i)); };
+  slots.forEach((s, i) => { s.onclick = () => focus(i); });
+  const P = el('div', 'pad');
+  const press = k => {
+    const s = slots[cur];
+    if (k === '⌫'){ s.textContent = s.textContent.slice(0, -1); s.classList.remove('bad'); }
+    else if (k === '✓'){
+      const e = ready(slots);
+      if (e >= 0){ focus(e); restart(slots[e], 'nudge'); return; }
+      if (resolver){ const r = resolver; resolver = null; r(Object.fromEntries(slots.map(x => [x.dataset.k, x.textContent === '' ? null : +x.textContent]))); }
+    } else {
+      if (s.classList.contains('bad')){ s.textContent = ''; s.classList.remove('bad'); }
+      if (s.textContent.length < 3) s.textContent += k;
+    }
+  };
+  ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'].forEach(k => { const b = el('button', 'key' + (k === '✓' ? ' go' : k === '⌫' ? ' del' : ''), k); b.onclick = () => press(k); P.appendChild(b); });
+  card.appendChild(P);
+  focus(0);
+  document.onkeydown = e => {
+    if (!P.isConnected) return;
+    if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); else if (e.key === 'Enter') press('✓');
+    else if (e.key === 'Tab'){ focus((cur + 1) % slots.length); } else return;
+    e.preventDefault();
+  };
+  return { next: () => new Promise(r => { resolver = r; }), focus, remove(){ P.remove(); slots.forEach(s => s.classList.remove('on')); } };
+}
+const slot = (k, cls = '') => `<span class="slot ${cls}" data-k="${k}"></span>`;
+const slotFrac = (kn, kd, den) => `<span class="frac"><span class="slot" data-k="${kn}"></span><span class="bar"></span>${den != null ? `<span>${den}</span>` : `<span class="slot" data-k="${kd}"></span>`}</span>`;
+function ansRow(card, html){ const r = el('div', 'ansrow', html); card.appendChild(r); return [...r.querySelectorAll('.slot')]; }
+const markSlots = (slots, okMap) => slots.forEach(s => { const k = s.dataset.k; if (okMap[k] === false) s.classList.add('bad'); else if (okMap[k] === true) s.classList.add('ok'); });
+function fillSlots(slots, vals){ slots.forEach(s => { if (vals[s.dataset.k] != null){ s.textContent = vals[s.dataset.k]; s.classList.remove('bad'); s.classList.add('ok'); } }); }
+
+/* ---------- the "big idea" demo on the menu ---------- */
+function demo(){
+  const box = $('demoBars'); box.innerHTML = '';
+  const A = barRow(fr(1, 2, 'ca'), 6, [{ n: 3, col: 'a' }], { k: 3, cut: false });
+  const B = barRow(fr(1, 3, 'cb'), 6, [{ n: 2, col: 'b' }], { k: 2, cut: false });
+  box.append(A.row, B.row);
+  let stage = 0;
+  $('demoSay').className = 'say';
+  $('demoSay').innerHTML = `${fr(1, 2)} and ${fr(1, 3)}: the pieces are different sizes, so we can't add them yet.`;
+  $('demoBtn').textContent = '✂️ Cut into sixths';
+  $('demoBtn').onclick = async () => {
+    if (stage === 0){
+      stage = 1; sfx('snip');
+      [A, B].forEach(x => { x.bars[0].classList.remove('uncut'); restart(x.bars[0], 'snip'); });
+      A.lab.innerHTML = fr(3, 6, 'ca'); B.lab.innerHTML = fr(2, 6, 'cb');
+      $('demoSay').innerHTML = `Now both are cut into <b>sixths</b>: ${fr(1, 2)} = ${fr(3, 6)} and ${fr(1, 3)} = ${fr(2, 6)}. Same-size pieces! 6 is the LCM of 2 and 3.`;
+      speak('Now both are cut into sixths. One half is 3 sixths, and one third is 2 sixths. Same size pieces! 6 is the L C M of 2 and 3.');
+      $('demoBtn').textContent = '➕ Add the pieces';
+    } else if (stage === 1){
+      stage = 2;
+      const S = barRow(fr('?', 6, 'cboth'), 6, [{ n: 3, col: 'a' }, { n: 2, col: 'b' }], { empty: true });
+      box.appendChild(S.row);
+      await fillCells(S.cells, S.cols, 150);
+      S.lab.innerHTML = fr(5, 6, 'cboth');
+      $('demoSay').className = 'say good';
+      $('demoSay').innerHTML = `3 sixths + 2 sixths = ${fr(5, 6)}. Add the tops, and keep the bottom: the pieces are still sixths!`;
+      speak('3 sixths plus 2 sixths is 5 sixths. Add the tops. Keep the bottom, because the pieces are still sixths!');
+      $('demoBtn').textContent = '↺ Again';
+    } else demo();
+  };
+}
+
+/* =================== LCM TOWERS =================== */
+const TPAIRS = {
+  easy: [[2, 4], [3, 6], [4, 8], [3, 9], [5, 10], [4, 12], [6, 12], [6, 18], [9, 18], [2, 6]],
+  mid:  [[2, 3], [3, 4], [4, 6], [6, 9], [2, 5], [6, 8], [3, 5], [4, 10], [3, 8]],
+  hard: [[6, 10], [8, 12], [9, 12], [10, 15], [12, 18], [6, 15], [8, 10], [6, 14], [4, 14]],
+};
+let twLevel = load('twlv', 'easy'), twRound = 0, twLast = '';
+function paintLevels(){ document.querySelectorAll('#twLevels .lv').forEach(b => b.classList.toggle('on', b.dataset.lv === twLevel)); }
+document.querySelectorAll('#twLevels .lv').forEach(b => { b.onclick = () => { twLevel = b.dataset.lv; save('twlv', twLevel); paintLevels(); }; });
+$('startTowers').onclick = () => { twRound = 0; towerRound(); };
+
+const mults = (n, upto) => { const r = []; for (let v = n; v <= upto; v += n) r.push(v); return r; };
+async function towerRound(){
+  show('towers'); const tok = run;
+  let pair; do { pair = shuffle([...pick(TPAIRS[twLevel])]); } while (pair.join() === twLast && TPAIRS[twLevel].length > 1);
+  twLast = pair.join();
+  const [x, y] = pair, L = lcm(x, y), H = 300, u = (H - 16) / L;
+  const card = $('twCard');
+  card.innerHTML = `<h3>🧱 LCM of <span class="ca">${x}</span> and <span class="cb">${y}</span></h3>
+    <p class="muted" style="margin:0">Tap the <b>shorter</b> tower to add a block. When the towers are the same height, that height is the LCM.</p>`;
+  const wrapEl = el('div', 'twwrap'), ruler = el('div', 'ruler'), tw = el('div', 'tw');
+  tw.style.setProperty('--u', u + 'px');
+  const colA = el('div', 'col'), colB = el('div', 'col');
+  tw.append(colA, colB); wrapEl.append(ruler, tw); card.appendChild(wrapEl);
+  const step = L <= 20 ? 2 : L <= 40 ? 5 : 10;
+  for (let v = 0; v <= L; v += step) ruler.appendChild(el('span', '', v)).style.bottom = (v * u) + 'px';
+  const addRow = el('div', 'addrow', `<span></span><button class="big blue" id="addA">+ ${x}</button><button class="big orange" id="addB">+ ${y}</button>`);
+  card.appendChild(addRow);
+  const lists = el('div', '', `<div class="chips" id="lA"><span class="lbl ca">${x}:</span></div><div class="chips" id="lB"><span class="lbl cb">${y}:</span></div>`);
+  card.appendChild(lists);
+  const box = sayBox(card);
+  const T = { h: [0, 0], wrong: 0, guess: null };
+
+  /* from the third tower on: guess first, then build to check */
+  if (twRound >= 2){
+    const opts = [...new Set([L, x * y !== L ? x * y : 2 * L, 2 * L, Math.max(x, y) !== L ? Math.max(x, y) : L + Math.min(x, y)])].slice(0, 3).sort((p, q) => p - q);
+    tell(box, `Guess first! What do you think the LCM of ${x} and ${y} is?`);
+    const O = optionButtons(card, opts);
+    const r = await O.next(); if (!alive(tok)) return;
+    T.guess = +r.v; O.btns.forEach(b => { b.disabled = true; }); r.b.classList.add('yes');
+    tell(box, `You guessed <b>${T.guess}</b>. Now build the towers to check!`);
+    O.g.remove();
+  } else tell(box, `Blue blocks are ${x} tall. Orange blocks are ${y} tall. Add a block to a tower!`);
+
+  await new Promise(done => {
+    const add = side => {
+      if (!alive(tok) || T.h[0] && T.h[0] === T.h[1]) return;
+      const other = 1 - side, col = side ? colB : colA, sz = side ? y : x;
+      if (T.h[side] > T.h[other]){
+        T.wrong++; restart(col, 'no'); sfx('bad');
+        tell(box, `The ${side ? 'orange' : 'blue'} tower is already taller. Add to the <b>shorter</b> tower so it can catch up!`, '', 'bad');
+        speak(`The ${side ? 'orange' : 'blue'} tower is already taller. Add to the shorter tower so it can catch up.`);
+        return;
+      }
+      const b = el('div', 'blk ' + (side ? 'b' : 'a'));
+      b.style.bottom = (T.h[side] * u) + 'px'; b.style.height = (sz * u) + 'px'; b.style.fontSize = Math.max(10, Math.min(20, sz * u * .45)) + 'px';
+      T.h[side] += sz; b.textContent = T.h[side];
+      col.appendChild(b); sfx('block');
+      $(side ? 'lB' : 'lA').appendChild(el('span', 'chip ' + (side ? 'b' : 'a'), T.h[side]));
+      if (T.h[0] === T.h[1]) return done();
+      const lo = T.h[0] < T.h[1] ? 0 : 1;
+      tell(box, `Blue ${T.h[0]}, orange ${T.h[1]}. The ${lo ? 'orange' : 'blue'} tower is shorter.`, `${T.h[lo]}. Now the ${lo ? 'orange' : 'blue'} tower is shorter.`);
+    };
+    colA.onclick = $('addA').onclick = () => add(0);
+    colB.onclick = $('addB').onclick = () => add(1);
+  });
+  if (!alive(tok)) return;
+  $('addA').disabled = $('addB').disabled = true;
+  const line = el('div', 'eqline', `<span>Same height: ${L}</span>`); line.style.bottom = (L * u) + 'px'; tw.appendChild(line);
+  document.querySelectorAll('#lA .chip, #lB .chip').forEach(c => { if (+c.textContent === L) c.className = 'chip g'; });
+  sfx('yay'); confetti();
+  const big = Math.max(x, y), small = Math.min(x, y);
+  let html = `🎉 Same height at <b>${L}</b>! The <b>LCM of ${x} and ${y} is ${L}</b>.`;
+  let words = `Same height at ${L}! The L C M of ${x} and ${y} is ${L}.`;
+  if (T.guess !== null){
+    html += T.guess === L ? ' Your guess was right! ⭐' : ` You guessed ${T.guess}. ${T.guess % x === 0 && T.guess % y === 0 ? `Both towers <i>could</i> reach ${T.guess}, but they meet earlier, at ${L}. The LCM is the <b>least</b> one.` : `${T.guess} isn't a height both towers can reach.`}`;
+    words += T.guess === L ? ' Your guess was right!' : '';
+  }
+  tell(box, html, words, 'good');
+  /* the shortcut: count by the bigger number and stop at the first one the smaller number divides */
+  const sc = el('div', 'say', `<b>Shortcut:</b> count by the bigger number, <b>${big}</b>, and stop at the first one that ${small} divides into.<div class="chips" style="margin-top:6px">${mults(big, L).map(v => `<span class="chip ${v === L ? 'g' : 'x'}" title="${v} ÷ ${small}">${v} ${v === L ? '✓' : '✗'}</span>`).join('')}</div><div class="muted" style="font-size:.9rem">So ${fr(1, x)} and ${fr(1, y)} can both be cut into <b>${dw(L)}</b>.</div>`);
+  card.appendChild(sc);
+  addStars(1 + (T.guess === L ? 1 : 0));
+  twRound++;
+  await nextBtn(card, 'Next towers ▶');
+  if (alive(tok)) towerRound();
+}
+
+/* =================== PROBLEMS =================== */
+/* Kumon page problems (7) to (12), then more like them with 6, 9 and 18 */
+const KUMON = [[2, 9, 1, 18, 7], [5, 18, 4, 9, 8], [1, 6, 1, 18, 9], [1, 18, 5, 6, 10], [5, 6, 2, 9, 11], [5, 18, 7, 18, 12]];
+const SETS = {
+  kumon:   { name: '📄 Kumon page', pairs: [[9, 18], [18, 9], [6, 18], [18, 6], [6, 9], [9, 6], [18, 18], [6, 6], [9, 9]] },
+  fits:    { name: '🪆 One fits inside', pairs: [[2, 4], [2, 6], [3, 6], [4, 8], [3, 9], [4, 12], [6, 12], [5, 10], [2, 8], [3, 12], [6, 18], [9, 18], [5, 15]] },
+  neither: { name: '🔀 Neither fits', pairs: [[2, 3], [3, 4], [2, 5], [4, 6], [6, 9], [6, 8], [3, 5], [4, 10], [6, 10], [8, 12], [9, 12], [10, 15], [4, 5], [3, 8]] },
+};
+const tops = d => { const r = []; for (let n = 1; n < d; n++) if (gcd(n, d) === 1) r.push(n); return r; };
+let qSet = load('qset', 'kumon'), fSet = load('fset', 'kumon'), kIdx = 0, recent = [];
+function randomProblem(set){
+  for (let t = 0; t < 50; t++){
+    let [b, d] = pick(SETS[set].pairs); if (Math.random() < .5) [b, d] = [d, b];
+    const p = { a: pick(tops(b)), b, c: pick(tops(d)), d }, key = `${p.a}/${p.b}+${p.c}/${p.d}`;
+    if (recent.includes(key)) continue;
+    recent.push(key); if (recent.length > 12) recent.shift();
+    return p;
+  }
+  return { a: 1, b: 2, c: 1, d: 3 };
+}
+function solve(p){
+  const L = lcm(p.b, p.d), ka = L / p.b, kc = L / p.d, na = p.a * ka, nc = p.c * kc, sum = na + nc;
+  /* exactly whole (like 9/9): skip "1/1" and go straight to the whole number */
+  const exact = sum % L === 0, g = exact ? 1 : gcd(sum, L), sn = sum / g, sd = L / g;
+  return { ...p, L, ka, kc, na, nc, sum, g, sn, sd, exact, whole: Math.floor(sn / sd), rem: sn % sd };
+}
+function paintSets(){
+  [['qSets', qSet, v => { qSet = v; save('qset', v); kIdx = 0; }], ['fSets', fSet, v => { fSet = v; save('fset', v); }]].forEach(([id, cur, set]) => {
+    const box = $(id); box.innerHTML = '';
+    Object.entries(SETS).forEach(([k, s]) => { const b = el('button', 'lv' + (k === cur ? ' on' : ''), s.name); b.onclick = () => { set(k); paintSets(); }; box.appendChild(b); });
+  });
+}
+
+/* =================== FRACTION BUILDER =================== */
+let Q = null;
+const STEP_NAMES = { lcd: '1 · LCD', cut: '2 · Cut', add: '3 · Add', simp: '4 · Simplify', mixed: '5 · Mixed' };
+function nextQuestProblem(){
+  if (qSet === 'kumon' && kIdx < KUMON.length){ const [a, b, c, d, no] = KUMON[kIdx++]; return { a, b, c, d, no }; }
+  return randomProblem(qSet);
+}
+$('startQuest').onclick = () => startQuest(nextQuestProblem());
+$('startMine').onclick = () => {
+  const v = ['mA', 'mB', 'mC', 'mD'].map(i => parseInt($(i).value, 10)), [a, b, c, d] = v;
+  const msg = $('mineMsg');
+  if (v.some(x => !(x > 0))) return void (msg.textContent = 'Type all four numbers, like 5/6 + 2/9.');
+  if (a >= b || c >= d) return void (msg.textContent = 'Use fractions less than 1 (the top smaller than the bottom).');
+  if (b > 60 || d > 60 || lcm(b, d) > 48) return void (msg.textContent = `The LCD would be ${lcm(b, d)}. Pick bottoms whose LCM is 48 or less, so the bars stay readable.`);
+  msg.textContent = '';
+  startQuest({ a, b, c, d });
+};
+
+function startQuest(p){
+  show('quest');
+  Q = { ...solve(p), miss: 0, known: {}, done: [] };
+  Q.steps = [...(Q.b === Q.d ? ['lcd'] : ['lcd', 'cut']), 'add', ...(Q.exact ? [] : ['simp']), ...(Q.sn >= Q.sd ? ['mixed'] : [])];
+  paintKline(); runQuest(run);
+}
+function paintSteps(){
+  $('steps').innerHTML = Q.steps.map(s => `<span class="${Q.done.includes(s) ? 'done' : s === Q.cur ? 'now' : ''}">${STEP_NAMES[s]}</span>`).join('');
+}
+/* the Kumon-style line: a/b + c/d = □/L + □/L = □/L = simplified = mixed */
+function paintKline(fresh = ''){
+  const K = Q.known, B = '<span class="blank"></span>', f = (n, d, key) => `<span class="frac${fresh === key ? ' new' : ''}"><span>${n}</span><span class="bar"></span><span>${d}</span></span>`;
+  const L = K.L ? Q.L : B;
+  let h = (Q.no ? `<span class="tag">(${Q.no})</span>` : '') + fr(Q.a, Q.b, 'ca') + '+' + fr(Q.c, Q.d, 'cb') + '=';
+  if (Q.b !== Q.d) h += f(K.na ? Q.na : B, L, 'na') + '+' + f(K.nc ? Q.nc : B, L, 'nc') + '=';
+  h += f(K.sum ? Q.sum : B, K.sum ? Q.L : L, 'sum');
+  if (Q.g > 1) h += '=' + f(K.simp ? Q.sn : B, K.simp ? Q.sd : B, 'simp');
+  if (Q.sn >= Q.sd) h += '=' + (K.mixed ? mixedHTML(Q.whole, Q.rem, Q.sd, fresh === 'mixed' ? 'new' : '') : B);
+  $('kline').innerHTML = h;
+}
+async function runQuest(tok){
+  for (const s of Q.steps){
+    Q.cur = s; paintSteps();
+    const card = $('qCard'); card.innerHTML = '';
+    await STEPS[s](card, tok);
+    if (!alive(tok)) return;
+    Q.done.push(s); speak('');
+  }
+  Q.cur = ''; paintSteps(); questDone(tok);
+}
+
+/* a slot question with hints: check(vals) -> {ok} or {msg, speech, bad:{key:false}}, hint(n) on each miss, answer filled after 2 misses */
+async function askSlots(card, slots, box, check, answer, tok){
+  const K = keypad(card, slots);
+  for (let tries = 0; ; ){
+    const vals = await K.next(); if (!alive(tok)) return false;
+    const r = check(vals);
+    slots.forEach(s => s.classList.remove('bad', 'ok'));
+    if (r.ok){ markSlots(slots, Object.fromEntries(slots.map(s => [s.dataset.k, true]))); K.remove(); sfx('good'); return true; }
+    tries++; Q && (Q.miss++); sfx('bad');
+    markSlots(slots, r.bad || Object.fromEntries(slots.map(s => [s.dataset.k, false])));
+    if (tries >= 2){
+      tell(box, r.msg + `<br><b>The answer is filled in. Look at it, then tap ✓.</b>`, r.speech, 'bad');
+      fillSlots(slots, answer);
+    } else tell(box, r.msg, r.speech, 'bad');
+    const firstBad = slots.findIndex(s => s.classList.contains('bad')); if (firstBad >= 0) K.focus(firstBad);
+  }
+}
+
+const STEPS = {
+  /* STEP 1: the LCD, with two hoppers on a number line */
+  async lcd(card, tok){
+    const { a, b, c, d, L } = Q;
+    card.innerHTML = `<h3>Step 1 · Find the LCD</h3><p class="muted" style="margin:0">The LCD is the LCM of the bottoms, <b class="ca">${b}</b> and <b class="cb">${d}</b>.</p>`;
+    const bars = el('div', 'fbars'); card.appendChild(bars);
+    bars.append(barRow(fr(a, b, 'ca'), b, [{ n: a, col: 'a' }]).row, barRow(fr(c, d, 'cb'), d, [{ n: c, col: 'b' }]).row);
+    const box = sayBox(card);
+    if (b === d){
+      Q.known.L = true; paintKline();
+      tell(box, `Both fractions are already in <b>${dw(b)}</b>. The pieces are the same size, so the LCD is <b>${b}</b> and there's nothing to cut!`, `Both fractions are already in ${dw(b)}. Same size pieces, so the L C D is ${b}. Nothing to cut!`, 'good');
+      await nextBtn(card); return;
+    }
+    tell(box, `The pieces are different sizes. We can't add ${dw(b)} and ${dw(d)} yet!<br>The blue frog hops by ${b}s and the orange frog hops by ${d}s. Where do they <b>first land on the same number</b>?`,
+      `Different size pieces. We can't add ${dw(b)} and ${dw(d)} yet. The blue frog hops by ${b}s and the orange frog hops by ${d}s. Where do they first land on the same number?`);
+    const svg = hopLine(b, d, L); card.appendChild(svg);
+    const cands = [...new Set([L, b * d !== L ? b * d : 3 * L, 2 * L, Math.max(b, d) !== L ? Math.max(b, d) : L + Math.min(b, d)])].sort((p, q) => p - q);
+    const O = optionButtons(card, cands);
+    for (let tries = 0; ; ){
+      const { v, b: btn } = await O.next(); if (!alive(tok)) return;
+      const x = +v;
+      if (x === L){
+        O.btns.forEach(o => { o.disabled = true; o.classList.remove('glow'); }); btn.classList.add('yes');
+        markMeet(svg, L); sfx('good'); Q.known.L = true; paintKline('L');
+        tell(box, `Yes! ${b}: ${mults(b, L).join(', ')} and ${d}: ${mults(d, L).join(', ')} meet first at <b>${L}</b>.<br>So we cut everything into <b>${dw(L)}</b>.`,
+          `Yes! They first meet at ${L}. So we cut everything into ${dw(L)}.`, 'good');
+        break;
+      }
+      tries++; Q.miss++; btn.classList.add('no'); btn.disabled = true; sfx('bad');
+      let msg;
+      if (x % b === 0 && x % d === 0) msg = `Both frogs <i>do</i> land on ${x}, but they meet <b>earlier</b>. Find the <b>first</b> number where a blue hop and an orange hop land together.`;
+      else { const who = x % b ? [b, 'blue'] : [d, 'orange']; msg = `The ${who[1]} frog hops by ${who[0]}s: ${mults(who[0], Math.max(x, who[0] * 4)).slice(0, 5).join(', ')}… It never lands on ${x}.`; }
+      if (tries >= 2){ O.btns.find(o => +o.dataset.v === L).classList.add('glow'); msg += ` Look for the glowing answer.`; }
+      tell(box, msg, msg.replace(/<[^>]+>/g, ''), 'bad');
+    }
+    await nextBtn(card);
+  },
+
+  /* STEP 2: cut each fraction into LCD-size pieces */
+  async cut(card, tok){
+    const { L } = Q;
+    card.innerHTML = `<h3>Step 2 · Cut into ${dw(L)}</h3><p class="muted" style="margin:0">Same amount, smaller pieces. Whatever we do to the bottom, we do to the top.</p>`;
+    for (const side of [0, 1]){
+      const n = side ? Q.c : Q.a, d = side ? Q.d : Q.b, k = side ? Q.kc : Q.ka, nn = side ? Q.nc : Q.na, col = side ? 'b' : 'a', key = side ? 'nc' : 'na';
+      const part = el('div', 'sub-q'); card.appendChild(part);
+      const R = barRow(fr(n, d, 'c' + col), L, [{ n: nn, col }], { k, cut: false });
+      const bars = el('div', 'fbars'); bars.appendChild(R.row); part.appendChild(bars);
+      const box = sayBox(part);
+      if (k === 1){
+        R.bars[0].classList.remove('uncut');
+        Q.known[key] = true; paintKline(key);
+        tell(box, `${fr(n, d)} is already in <b>${dw(L)}</b>. No cutting needed ✓`, `${fw(n, d)} is already in ${dw(L)}. No cutting needed.`, 'good');
+        await sleep(900); if (!alive(tok)) return;
+        continue;
+      }
+      /* 2a: how many little pieces per big piece? */
+      tell(box, `Each ${dw(d, false)} has to be cut into how many ${dw(L)}?`, `Each ${dw(d, false)} has to be cut into how many ${dw(L)}?`);
+      let slots = ansRow(part, `<span>${L} ÷ ${d} =</span>${slot('k')}`);
+      setTimeout(() => part.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
+      let ok = await askSlots(part, slots, box, v => v.k === k ? { ok: true } : (() => {
+        R.bars[0].classList.remove('uncut'); setTimeout(() => R.bars[0].classList.add('uncut'), 1600);
+        return { msg: `Watch the bar: one ${dw(d, false)} is the same as ${k} ${dw(L)}, because ${L} ÷ ${d} = ${k}.`, speech: `One ${dw(d, false)} is the same as ${k} ${dw(L)}, because ${L} divided by ${d} is ${k}.` };
+      })(), { k }, tok);
+      if (!ok) return;
+      R.bars[0].classList.remove('uncut'); restart(R.bars[0], 'snip'); sfx('snip');
+      tell(box, `Snip! Each ${dw(d, false)} becomes <b>${k}</b> ${dw(L)}. ✂️`, `Snip! Each ${dw(d, false)} becomes ${k} ${dw(L)}.`, 'good');
+      await sleep(700); if (!alive(tok)) return;
+      /* 2b: how many shaded pieces now? */
+      part.querySelector('.ansrow').remove();
+      tell(box, `How many shaded ${dw(L)} are there now?`, `How many shaded ${dw(L)} are there now?`);
+      slots = ansRow(part, `${fr(n, d)}<span>=</span><span class="x2">×${k}</span>${slotFrac('n', null, L)}`);
+      ok = await askSlots(part, slots, box, v => v.n === nn ? { ok: true } : (numberCells(R.cells, 0, nn), {
+        msg: `Count the shaded little pieces: ${n} big ${n === 1 ? 'piece' : 'pieces'} × ${k} = <b>${nn}</b>. Multiply the top by ${k} too!`,
+        speech: `Count the shaded little pieces. ${n} times ${k} is ${nn}. Multiply the top by ${k} too!` }), { n: nn }, tok);
+      if (!ok) return;
+      R.lab.innerHTML = fr(nn, L, 'c' + col);
+      Q.known[key] = true; paintKline(key);
+      tell(box, `${fr(n, d)} = ${fr(`${n}×${k}`, `${d}×${k}`)} = ${fr(nn, L)} ✓ Same amount, just smaller pieces.`, `${fw(n, d)} is ${fw(nn, L)}. Same amount, just smaller pieces.`, 'good');
+      await sleep(500); if (!alive(tok)) return;
+    }
+    await nextBtn(card);
+  },
+
+  /* STEP 3: add the same-size pieces */
+  async add(card, tok){
+    const { L, na, nc, sum } = Q;
+    card.innerHTML = `<h3>Step 3 · Add the pieces</h3>`;
+    const bars = el('div', 'fbars'); card.appendChild(bars);
+    bars.append(barRow(fr(na, L, 'ca'), L, [{ n: na, col: 'a' }]).row, barRow(fr(nc, L, 'cb'), L, [{ n: nc, col: 'b' }]).row);
+    const box = sayBox(card);
+    tell(box, `Now all the pieces are <b>${dw(L)}</b>. Count the shaded pieces altogether. What size are the pieces?`, `Now all the pieces are ${dw(L)}. Add them up!`);
+    const slots = ansRow(card, `${fr(na, L, 'ca')}<span>+</span>${fr(nc, L, 'cb')}<span>=</span>${slotFrac('n', 'd')}`);
+    const S = barRow(fr('?', L, 'cboth'), L, [{ n: na, col: 'a' }, { n: nc, col: 'b' }], { empty: true, bars: Math.ceil(sum / L) });
+    const ok = await askSlots(card, slots, box, v => {
+      const bad = { n: v.n === sum, d: v.d === L };
+      if (bad.n && bad.d) return { ok: true };
+      if (v.d === L + L || v.d === Q.b + Q.d) return { bad, msg: `Careful! We <b>don't add the bottoms</b>. The bottom tells us the piece size, and the pieces are still <b>${dw(L)}</b>. The bottom stays ${L}.`, speech: `Careful! We don't add the bottoms. The bottom tells the piece size. The pieces are still ${dw(L)}, so the bottom stays ${L}.` };
+      if (!bad.d) return { bad, msg: `The pieces are <b>${dw(L)}</b>, so the bottom is ${L}.`, speech: `The pieces are ${dw(L)}, so the bottom is ${L}.` };
+      if (!S.row.isConnected){ bars.appendChild(S.row); fillCells(S.cells, S.cols, 60).then(() => numberCells(S.cells, 0, sum)); }
+      return { bad, msg: `Count every shaded piece: ${na} blue + ${nc} orange = <b>${sum}</b>.`, speech: `${na} plus ${nc} is ${sum}.` };
+    }, { n: sum, d: L }, tok);
+    if (!ok) return;
+    if (!S.row.isConnected){ bars.appendChild(S.row); await fillCells(S.cells, S.cols, 70); if (!alive(tok)) return; }
+    S.lab.innerHTML = fr(sum, L, 'cboth');
+    Q.known.sum = true; paintKline('sum');
+    tell(box, `${na} + ${nc} = ${sum} pieces, and they are still ${dw(L)}: ${fr(sum, L)}${sum > L ? `<br>That's more than one whole bar!` : ''}`, `${fw(na, L)} plus ${fw(nc, L)} is ${fw(sum, L)}.`, 'good');
+    await nextBtn(card);
+  },
+
+  /* STEP 4: simplify by gluing pieces back together (the GCF) */
+  async simp(card, tok){
+    const { L, sum, g, sn, sd } = Q;
+    card.innerHTML = `<h3>Step 4 · Simplify</h3>`;
+    const bars = el('div', 'fbars'); card.appendChild(bars);
+    const R = barRow(fr(sum, L, 'cboth'), L, [{ n: sum, col: 'g' }], { k: 1 }); bars.appendChild(R.row);
+    const box = sayBox(card);
+    tell(box, `Can ${fr(sum, L)} be simplified? Is there a number bigger than 1 that divides <b>both</b> ${sum} and ${L}?`, `Can ${fw(sum, L)} be simplified?`);
+    const O = optionButtons(card, ['Yes', 'No'], v => v === 'Yes' ? '✅ Yes' : '🚫 No');
+    const fac = n => { const r = []; for (let i = 1; i <= n; i++) if (n % i === 0) r.push(i); return r; };
+    /* factor lists with the common factors coloured (and the GCF in green once we reveal it) */
+    const facts = (reveal = false) => [[sum, L], [L, sum]].map(([n, o]) => `<div class="chips"><span class="lbl">${n}:</span>${fac(n).map(v => `<span class="chip ${o % v === 0 ? (reveal && v === g ? 'g' : 'a') : ''}">${v}</span>`).join('')}</div>`).join('');
+    for (;;){
+      const r = await O.next(); if (!alive(tok)) return;
+      const right = (r.v === 'Yes') === (g > 1);
+      if (right){ r.b.classList.add('yes'); O.btns.forEach(b => { b.disabled = true; }); sfx('good'); break; }
+      Q.miss++; r.b.classList.add('no'); r.b.disabled = true; sfx('bad');
+      tell(box, (g > 1 ? `Look at the factors: ${sum} and ${L} share <b>${g}</b>, so it <b>can</b> be simplified.` : `Look at the factors: ${sum} and ${L} only share <b>1</b>, so it can't be simplified.`) + facts(), g > 1 ? `${sum} and ${L} share ${g}, so it can be simplified.` : `${sum} and ${L} only share 1, so it can't be simplified.`, 'bad');
+    }
+    if (g === 1){
+      tell(box, `Right! ${sum} and ${L} share no factor except 1, so ${fr(sum, L)} is already in simplest form ✓${facts(true)}`, `Right! ${fw(sum, L)} is already in simplest form.`, 'good');
+      await nextBtn(card); return;
+    }
+    /* the GCF tells us how many little pieces to glue into one big piece */
+    tell(box, `What is the <b>GCF</b> of ${sum} and ${L}? That's how many little pieces we can glue into one bigger piece.`, `What is the G C F of ${sum} and ${L}?`);
+    let slots = ansRow(card, `<span>GCF(${sum}, ${L}) =</span>${slot('g')}`);
+    let ok = await askSlots(card, slots, box, v => v.g === g ? { ok: true } : {
+      msg: (v.g === 1 ? `1 divides every number. Is there a <b>bigger</b> one?` : sum % v.g === 0 && L % v.g === 0 ? `${v.g} divides both, but there's a <b>bigger</b> one!` : `${v.g} doesn't divide both ${sum} and ${L}.`) + ` The common factors are coloured blue. Find the biggest:` + facts(),
+      speech: `Find the biggest number that divides both ${sum} and ${L}.` }, { g }, tok);
+    if (!ok) return;
+    card.querySelector('.ansrow').remove();
+    /* glue: show groups of g, then melt the inside lines */
+    R.row.remove();
+    const G = barRow(fr(sum, L, 'cboth'), L, [{ n: sum, col: 'g' }], { k: g }); bars.appendChild(G.row);
+    tell(box, `Glue every <b>${g}</b> little pieces into one big piece…`, `Glue every ${g} little pieces into one big piece.`);
+    await sleep(900); if (!alive(tok)) return;
+    G.bars.forEach(bb => { bb.classList.add('uncut'); restart(bb, 'snip'); }); sfx('snip');
+    await sleep(800); if (!alive(tok)) return;
+    tell(box, `Now each bar has <b>${sd}</b> big pieces. How many big pieces are shaded?`, `Now each bar has ${sd} big pieces. How many are shaded?`);
+    slots = ansRow(card, `${fr(sum, L)}<span>=</span><span class="x2">÷${g}</span>${slotFrac('n', 'd')}`);
+    ok = await askSlots(card, slots, box, v => (v.n === sn && v.d === sd) ? { ok: true } : { bad: { n: v.n === sn, d: v.d === sd }, msg: `Divide the top <b>and</b> the bottom by ${g}: ${sum} ÷ ${g} = ${sn} and ${L} ÷ ${g} = ${sd}.`, speech: `Divide the top and the bottom by ${g}. ${sum} divided by ${g} is ${sn}. ${L} divided by ${g} is ${sd}.` }, { n: sn, d: sd }, tok);
+    if (!ok) return;
+    G.lab.innerHTML = fr(sn, sd, 'cboth');
+    Q.known.simp = true; paintKline('simp');
+    tell(box, `${fr(sum, L)} = ${fr(sn, sd)} ✓ Same amount, bigger pieces.`, `${fw(sum, L)} is ${fw(sn, sd)}. Same amount, bigger pieces.`, 'good');
+    await nextBtn(card);
+  },
+
+  /* STEP 5: more than one whole? write it as a mixed number */
+  async mixed(card, tok){
+    const { sn, sd, whole, rem } = Q;
+    card.innerHTML = `<h3>Step 5 · Mixed number</h3>`;
+    const bars = el('div', 'fbars'); card.appendChild(bars);
+    const R = barRow(fr(sn, sd, 'cboth'), sd, [{ n: sn, col: 'g' }], { wholes: true }); bars.appendChild(R.row);
+    const box = sayBox(card);
+    tell(box, `${fr(sn, sd)} is ${sn === sd ? 'exactly' : 'more than'} one whole! ${sd} ${dw(sd)} fill one bar. How many whole bars, and what's left over?`, `${fw(sn, sd)}. ${sd} ${dw(sd)} fill one whole bar. How many wholes, and what's left over?`);
+    const slots = ansRow(card, `${fr(sn, sd)}<span>=</span>` + (rem ? `<span class="mixed">${slot('w')}${slotFrac('r', null, sd)}</span>` : slot('w')));
+    const ok = await askSlots(card, slots, box, v => (v.w === whole && (rem === 0 || v.r === rem)) ? { ok: true } : (numberCells(R.cells, whole * sd, sn), { bad: { w: v.w === whole, r: v.r === rem },
+      msg: `${sn} ÷ ${sd} = ${whole}${rem ? ` remainder ${rem}` : ''}. That's ${whole} full ${whole === 1 ? 'bar' : 'bars'}${rem ? ` and ${rem} ${dw(sd, rem !== 1)} left over` : ''}.`,
+      speech: `${sn} divided by ${sd} is ${whole}${rem ? `, remainder ${rem}` : ''}.` }), { w: whole, r: rem }, tok);
+    if (!ok) return;
+    Q.known.mixed = true; paintKline('mixed');
+    tell(box, `${fr(sn, sd)} = ${mixedHTML(whole, rem, sd)} ✓`, `${fw(sn, sd)} is ${mw(whole, rem, sd)}.`, 'good');
+    await nextBtn(card, 'Finish ▶');
+  },
+};
+
+/* the number line: blue hops of b above, orange hops of d below */
+function hopLine(b, d, L){
+  const R = L + Math.max(b, d), W = 360, P = 14, X = v => P + v * (W - 2 * P) / R, y0 = 78;
+  let s = `<line x1="${X(0)}" y1="${y0}" x2="${X(R)}" y2="${y0}" stroke="#2A2F4A" stroke-width="2.5" stroke-linecap="round"/>`;
+  if (R <= 60) for (let v = 0; v <= R; v++) s += `<line x1="${X(v)}" y1="${y0 - 3}" x2="${X(v)}" y2="${y0 + 3}" stroke="#B8B3A6" stroke-width="1"/>`;
+  s += `<text class="hl" x="${X(0)}" y="${y0 + 20}" style="animation-delay:0s">0</text>`;
+  let i = 0;
+  const hops = (n, up, color, cls) => {
+    for (let v = 0; v + n <= R; v += n, i++){
+      const x1 = X(v), x2 = X(v + n), h = Math.min(46, (x2 - x1) * .55 + 10), cy = up ? y0 - h : y0 + h;
+      const delay = (i * .22).toFixed(2);
+      s += `<path class="hop" pathLength="1" d="M${x1} ${y0} Q${(x1 + x2) / 2} ${cy} ${x2} ${y0}" stroke="${color}" style="animation-delay:${delay}s"/>`;
+      s += `<circle class="hl ${cls}" data-v="${v + n}" cx="${x2}" cy="${y0}" r="4" fill="${color}" style="animation-delay:${delay}s"/>`;
+      s += `<text class="hl" x="${x2}" y="${up ? 14 : y0 + 58}" fill="${color}" style="animation-delay:${delay}s">${v + n}</text>`;
+    }
+  };
+  hops(b, true, '#3D7BE0', 'pa'); i = 0; hops(d, false, '#E0703D', 'pb');
+  const svg = el('div', '', `<svg class="hops" viewBox="0 0 ${W} 150" role="img" aria-label="Hops of ${b} above the line and hops of ${d} below">${s}</svg>`).firstChild;
+  return svg;
+}
+function markMeet(svg, L){
+  const dot = svg.querySelector(`circle.pa[data-v="${L}"]`); if (!dot) return;
+  const x = dot.getAttribute('cx');
+  svg.insertAdjacentHTML('beforeend', `<line x1="${x}" y1="18" x2="${x}" y2="138" stroke="#2E9D63" stroke-width="2.5" stroke-dasharray="5 4"/><circle class="meet" cx="${x}" cy="78" r="11" fill="none" stroke="#2E9D63" stroke-width="4"/>`);
+}
+
+async function questDone(tok){
+  const card = $('qCard'); card.innerHTML = '';
+  const st = Q.miss === 0 ? 3 : Q.miss <= 2 ? 2 : 1;
+  addStars(st); sfx('yay'); confetti();
+  const fin = Q.sn >= Q.sd ? mixedHTML(Q.whole, Q.rem, Q.sd) : fr(Q.sn, Q.sd);
+  card.innerHTML = `<div class="center"><h2>🎉 Built it!</h2><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div>
+    <p>${fr(Q.a, Q.b, 'ca')} + ${fr(Q.c, Q.d, 'cb')} = <span class="cboth">${fin}</span></p>
+    <p class="muted">${Q.miss ? `${Q.miss} ${Q.miss === 1 ? 'slip' : 'slips'} on the way. Practice makes perfect!` : 'No slips at all!'}</p></div>`;
+  speak(`${fw(Q.a, Q.b)} plus ${fw(Q.c, Q.d)} is ${Q.sn >= Q.sd ? mw(Q.whole, Q.rem, Q.sd) : fw(Q.sn, Q.sd)}. Great building!`);
+  const r = el('div', 'row mid'); card.appendChild(r);
+  const nb = el('button', 'big', qSet === 'kumon' && kIdx < KUMON.length ? `Next: Kumon (${KUMON[kIdx][4]}) ▶` : 'Next problem ▶');
+  nb.onclick = () => startQuest(nextQuestProblem());
+  const mb = el('button', 'big alt', '🏠 Menu'); mb.onclick = () => show('menu');
+  r.append(nb, mb);
+}
+
+/* =================== QUICK FIRE =================== */
+let F = null;
+$('startQuick').onclick = () => {
+  let list;
+  if (fSet === 'kumon'){ list = shuffle(KUMON.map(([a, b, c, d]) => ({ a, b, c, d }))); recent = []; while (list.length < 10) list.push(randomProblem('kumon')); }
+  else { list = []; for (let i = 0; i < 10; i++) list.push(randomProblem(fSet)); }
+  F = { list, i: 0, score: 0, missed: [] };
+  show('quick'); quickQ(run);
+};
+/* the whole worked solution as bars, for a missed answer */
+function worked(q){
+  const w = el('div', 'fbars');
+  if (q.b !== q.d){
+    w.appendChild(barRow(`${fr(q.a, q.b, 'ca')}`, q.L, [{ n: q.na, col: 'a' }], { k: q.ka }).row);
+    w.appendChild(barRow(`${fr(q.c, q.d, 'cb')}`, q.L, [{ n: q.nc, col: 'b' }], { k: q.kc }).row);
+  }
+  w.appendChild(barRow(fr(q.sum, q.L, 'cboth'), q.L, [{ n: q.na, col: 'a' }, { n: q.nc, col: 'b' }]).row);
+  if (q.g > 1) w.appendChild(barRow(fr(q.sn, q.sd, 'cboth'), q.sd, [{ n: q.sn, col: 'g' }], { wholes: q.sn >= q.sd }).row);
+  return w;
+}
+function workedLine(q){
+  let h = `${fr(q.a, q.b)} + ${fr(q.c, q.d)} = `;
+  if (q.b !== q.d) h += `${fr(q.na, q.L)} + ${fr(q.nc, q.L)} = `;
+  h += fr(q.sum, q.L);
+  if (q.g > 1) h += ` = ${fr(q.sn, q.sd)}`;
+  if (q.sn >= q.sd) h += ` = ${mixedHTML(q.whole, q.rem, q.sd)}`;
+  return `<div class="ansrow" style="font-size:1.2rem">${h}</div>`;
+}
+async function quickQ(tok){
+  const q = solve(F.list[F.i]), card = $('fCard');
+  card.innerHTML = `<div class="row" style="justify-content:space-between"><h3 style="margin:0">⚡ ${F.i + 1} / ${F.list.length}</h3><span class="pill">✅ ${F.score}</span></div>`;
+  const bars = el('div', 'fbars'); card.appendChild(bars);
+  bars.append(barRow(fr(q.a, q.b, 'ca'), q.b, [{ n: q.a, col: 'a' }]).row, barRow(fr(q.c, q.d, 'cb'), q.d, [{ n: q.c, col: 'b' }]).row);
+  const slots = ansRow(card, `${fr(q.a, q.b, 'ca')}<span>+</span>${fr(q.c, q.d, 'cb')}<span>=</span><span class="mixed">${slot('w', 'opt')}${slotFrac('n', 'd')}</span>`);
+  const box = sayBox(card);
+  tell(box, `Give the answer in simplest form. If it's more than 1, use the <b>whole</b> box too. Leave it empty if there's no whole.`, `${fw(q.a, q.b)} plus ${fw(q.c, q.d)}.`);
+  /* ready when there is a fraction (top and bottom), or just a whole number */
+  const K = keypad(card, slots, ss => { const [w, n, d] = ss.map(s => s.textContent !== ''); return (n && d) || (w && !n && !d) ? -1 : !n ? 1 : 2; });
+  K.focus(1);
+  let formTries = 0;
+  for (;;){
+    const v = await K.next(); if (!alive(tok)) return;
+    const w = v.w || 0, n = v.n, d = v.d;
+    slots.forEach(s => s.classList.remove('bad', 'ok'));
+    const same = n == null ? w * q.sd === q.sn : d > 0 && (w * d + n) * q.sd === q.sn * d;
+    const simplest = n == null || (n > 0 && n < d && gcd(n, d) === 1);
+    if (same && simplest){
+      markSlots(slots, { w: true, n: true, d: true }); K.remove(); sfx('good'); F.score++;
+      tell(box, `✅ Yes! ${workedLine(q)}`, 'Yes!', 'good');
+      await sleep(1600); break;
+    }
+    if (same && formTries < 2){
+      formTries++; sfx('bad');
+      const msg = n === 0 ? [`Right amount! With 0 left over, just write the whole number.`, 'Right amount! Just write the whole number.']
+        : n >= d ? [`Right amount! But ${fr(n, d)} is ${n === d ? 'exactly' : 'more than'} 1 whole. Write it as a ${n === d ? 'whole' : 'mixed'} number.`, `Right amount! But ${fw(n, d)} is more than one whole. Write it as a mixed number.`]
+        : [`Right amount! But ${fr(n, d)} can be simplified. Divide the top and bottom by ${gcd(n, d)}.`, `Right amount! But ${fw(n, d)} can be simplified. Divide the top and bottom by ${gcd(n, d)}.`];
+      tell(box, msg[0], msg[1], 'bad');
+      markSlots(slots, { n: false, d: false }); continue;
+    }
+    /* wrong: show the whole picture */
+    K.remove(); sfx('bad'); F.missed.push(q);
+    const addedBottoms = !w && n === q.a + q.c && d === q.b + q.d;
+    tell(box, (addedBottoms ? `Oops, you added the bottoms! The bottom is the piece size, so first cut into <b>${dw(q.L)}</b>, then add only the tops. ` : `Not quite. Here's how it works: `) + workedLine(q),
+      addedBottoms ? `Oops, you added the bottoms. First cut into ${dw(q.L)}, then add only the tops.` : `Not quite. The answer is ${q.sn >= q.sd ? mw(q.whole, q.rem, q.sd) : fw(q.sn, q.sd)}.`, 'bad');
+    card.appendChild(worked(q));
+    await nextBtn(card); break;
+  }
+  if (!alive(tok)) return;
+  F.i++;
+  if (F.i < F.list.length) return quickQ(tok);
+  const st = F.score >= 9 ? 3 : F.score >= 7 ? 2 : 1;
+  addStars(st); sfx('yay'); if (F.score >= 7) confetti();
+  card.innerHTML = `<div class="center"><h2>⚡ ${F.score} / ${F.list.length}</h2><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div>
+    <p class="muted">${F.missed.length ? 'Build these again step by step:' : 'Perfect round!'}</p></div>`;
+  speak(`You got ${F.score} out of ${F.list.length}!`);
+  if (F.missed.length){
+    const r = el('div', 'row mid');
+    F.missed.forEach(m => { const b = el('button', 'big alt', `${fr(m.a, m.b)} + ${fr(m.c, m.d)}`); b.onclick = () => startQuest({ a: m.a, b: m.b, c: m.c, d: m.d }); r.appendChild(b); });
+    card.appendChild(r);
+  }
+  const r2 = el('div', 'row mid'); r2.style.marginTop = '12px';
+  const again = el('button', 'big green', '⚡ Play again'); again.onclick = () => $('startQuick').click();
+  const mb = el('button', 'big alt', '🏠 Menu'); mb.onclick = () => show('menu');
+  r2.append(again, mb); card.appendChild(r2);
+}
+
+/* ---------- start ---------- */
+$('starTotal').textContent = stars;
+paintSound(); paintLevels(); paintSets(); demo();
+</script>
+</body>
+</html>
