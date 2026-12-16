@@ -18,11 +18,11 @@ No sign-up. No ads. Nothing to install. Open a link and play.
 
 | | Game | What you learn |
 |:-:|---|---|
+| 🖐️ | **[High Five Hop](https://pankaj2934.github.io/count5.html)** | Made for Kiyansh, and now for **any number from 2 to 10**. Pick a number and everything counts by it, with a real thing that always comes in that many: 🧦 socks in pairs, 🚦 3 traffic lights, 🍀 4 clover leaves, 🖐️ 5 fingers, 🥚 6 eggs, 🌈 7 colours, 🍕 8 slices, ⭕ 9 tic-tac-toe squares, 🙌 10 fingers. Tap and count the groups, help the frog hop, fix the number train, pop balloons in order, and see each number's pattern light up on a counting chart. Everything is read aloud. |
 | 🍫 | **[Fraction Builder](https://pankaj2934.github.io/fractionadd.html)** | Made for Aadvik's Kumon page on adding fractions with different denominators, and built for visual learners. Stack **LCM Towers** until two towers are the same height, find the LCD with two hopping frogs and side-by-side times tables (tap the first number in both), then cut fraction bars into same-size pieces, add them, glue them back together to simplify, and turn extra pieces into a mixed number. Starts with problems (7) to (12) from the page. |
 | 👹 | **[Number Monsters](https://pankaj2934.github.io/monsters.html)** | Made for Kiyansh, inspired by Monster Math. Pick a monster buddy and zap grumpy monsters by getting the math right: counting, what comes next, adding and taking away to 10, doubles, make 10 and teen numbers. 16 battles across 4 worlds, with bosses and hats to win. A wrong answer is worked out with pictures and counted out loud, and every beaten monster becomes a friend. **New: 🧩 Monster Maze.** Drag a number monster through a maze of ladders (add) and swims (take away) so it reaches the castle door with exactly the target number. 8 levels, from picking the right monster to picking the right path. |
 | 🕳️ | **[Hungry Hole](https://pankaj2934.github.io/hole.html)** | Made for Kiyansh, inspired by hole.io. Eat the whole park, from flowers up to trees, buses and houses! The mission things (a letter, a first sound, numbers in order, counting by 5s, a colour or a shape) make the hole grow super fast, and every bite is named out loud. Ends with a quick "look in the belly" counting question. |
 | 📖 | **[Story Problem Quest](https://pankaj2934.github.io/division.html)** | Redesigned for Aadvik. 13 levels of word problems that get harder step by step, up to division with remainders and two-step problems. Fresh questions every day, with clues and worked steps for wrong answers. |
-| 🖐️ | **[High Five Hop](https://pankaj2934.github.io/count5.html)** | Made for Kiyansh. Count by 5s to 50 or 100: tap high-five hands, help a frog hop lily pads, fix the number train and watch the 5s light up on a counting chart. Everything is read aloud. |
 | 🔍 | **[Divisibility Detective](https://pankaj2934.github.io/divide.html)** | Check whether a number divides by 2, 3, 4, 5, 6, 9 or 10 (plus bonus 8 and 11) using tricks instead of long division. Wrong answers are explained step by step, read aloud slowly. |
 | 🧩 | **[GCF Quest](https://pankaj2934.github.io/gcf.html)** | Made for Aadvik's Kumon D200b page. Tap every factor of two numbers, spot the common factors, pop the **Greatest Common Factor** balloon, then reduce the fraction in one step. Plus a 10-question Quick Fire round. |
 | ✏️ | **[Trace with Buddy](https://pankaj2934.github.io/trace.html)** | Made for phones. Follow the ladybug with your finger to trace lines, shapes, a–z, A–Z and 0–9 in the right stroke order. |
@@ -42,7 +42,7 @@ No sign-up. No ads. Nothing to install. Open a link and play.
 | 🔵 | [Count & Compare to 20](https://pankaj2934.github.io/greater20.html) | The same game with balls and bigger numbers. |
 | 🔢 | [Greater or Smaller?](https://pankaj2934.github.io/greaterconfigure.html) | A comparing quiz where grown-ups can set the number range. |
 | 🧺 | [Apple Compare](https://pankaj2934.github.io/pk.html) | A short version of the apple comparing game. |
-| 🖐️ | [High Five Hop](https://pankaj2934.github.io/count5.html) | Count by 5s. Every hand has 5 fingers, Froggy hops 5 at a time, and the chart shows that the 5s always end in 5 or 0. A wrong answer counts the 5 little steps out loud. |
+| 🖐️ | [High Five Hop](https://pankaj2934.github.io/count5.html) | Skip counting by 2s, 3s, 4s… up to 10s, to 5 jumps, 10 jumps or 100. Froggy hops that many at a time, balloons float up to be popped in order, and the chart colours each number's pattern (the 5s end in 5 or 0, the 9s slant across). A wrong answer counts the little steps out loud. |
 | 👹 | [Number Monsters](https://pankaj2934.github.io/monsters.html) | A monster battle game. Each right answer zaps the grumpy monster until it smiles. Count to 10, add and take away with pictures and ten frames, then doubles, make 10 and 10 + more. In **Monster Maze**, plan a path through + and − tiles to land on the target number. |
 
 ### ✖️ Times tables
@@ -86,7 +86,7 @@ No sign-up. No ads. Nothing to install. Open a link and play.
 ## 🧭 Learning path
 
 ```
-👾 Letter sounds  →  ✏️ Tracing  →  🍎 Count & Compare  →  👹 Add & take away  →  🖐️ Count by 5s  →  ✖️ Times tables  →  ➗ Word problems  →  🍕 Fractions  →  🔍 Divisibility tricks  →  🕵️ Simplifying  →  🧩 GCF  →  🍫 LCM & adding fractions  →  🪜 HCF
+👾 Letter sounds  →  ✏️ Tracing  →  🍎 Count & Compare  →  👹 Add & take away  →  🖐️ Skip counting  →  ✖️ Times tables  →  ➗ Word problems  →  🍕 Fractions  →  🔍 Divisibility tricks  →  🕵️ Simplifying  →  🧩 GCF  →  🍫 LCM & adding fractions  →  🪜 HCF
 ```
 
 ---
